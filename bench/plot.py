@@ -27,6 +27,11 @@ LABEL = {"native": "native clang -O2", "onepass": "onepass (this)", "onepass-gua
          "cranelift-1t": "Cranelift (1 thread)", "winch-1t": "Winch (1 thread)", "onepass-proc": "onepass (process delta)", "native-novec": "native -O2, no autovectorization"}
 
 
+CLABEL = {"onepass": "onepass (1 thread)", "liftoff": "V8 Liftoff (parallel)", "liftoff-1t": "V8 Liftoff (1 thread)",
+          "winch": "Winch (parallel)", "winch-1t": "Winch (1 thread)", "cranelift": "Cranelift (parallel)",
+          "cranelift-1t": "Cranelift (1 thread)"}
+
+
 def geomean(xs):
     return math.exp(sum(math.log(x) for x in xs) / len(xs))
 
@@ -50,9 +55,17 @@ def hbar(ax, labels, values, highlight, fmt, xlabel, log=False, points=None):
     ax.set_yticklabels(labels)
     if log:
         ax.set_xscale("log")
-    for yi, v in zip(y, values):
-        ax.text(v * (1.06 if log else 1.0) + (0 if log else max(values) * 0.01), yi, fmt(v),
-                va="center", ha="left", color=TEXT, fontsize=9)
+    for k, (yi, v) in enumerate(zip(y, values)):
+        x = max([v] + (list(points[k]) if points else []))
+        ax.text(x * (1.12 if log else 1.0) + (0 if log else max(values) * 0.01), yi, fmt(v),
+                va="center", ha="left", color=TEXT, fontsize=9, fontweight="bold" if highlight[k] else "normal")
+    if log:
+        from matplotlib.ticker import FuncFormatter, LogLocator
+        ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+        ax.xaxis.set_minor_locator(LogLocator(base=10, subs=()))
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+        lo, hi = ax.get_xlim()
+        ax.set_xlim(lo, hi * 2.2)
     ax.set_xlabel(xlabel)
     style(ax)
 
@@ -81,13 +94,17 @@ def main():
 
     # ---- figure 1: run time relative to native
     order = sorted(engines, key=lambda e: gm[e])
-    fig, ax = plt.subplots(figsize=(7.2, 0.45 * len(order) + 1.3), dpi=160)
+    fig, ax = plt.subplots(figsize=(8.5, 0.45 * len(order) + 1.6), dpi=160)
     hbar(ax, [LABEL[e] for e in order], [gm[e] for e in order], [e.startswith("onepass") and e != "onepass-interp" for e in order],
-         lambda v: f"{v:.2f}x", "CPU time relative to native clang -O2, best of N runs (geomean; dots = workloads; log)",
+         lambda v: f"{v:.2f}x", "CPU time / native clang -O2 CPU time (log scale)",
          log=True, points=[[rows[n][e] for n in names] for e in order])
     ax.axvline(1, color=TEXT2, linewidth=0.8)
-    ax.set_title(f"Run time across {len(names)} workloads, {m['cpu']}", loc="left", fontsize=11, color=TEXT)
+    fig.text(0.01, 0.985, f"Run time relative to native, {len(names)} workloads, {m['cpu']}", fontsize=11.5,
+             color=TEXT, va="top", fontweight="bold")
+    fig.text(0.01, 0.935, "bar = geomean of best-of-N CPU time; dot = one workload; lower is better",
+             fontsize=9, color=TEXT2, va="top")
     fig.tight_layout()
+    fig.subplots_adjust(top=0.86)
     fig.savefig(os.path.join(FIG, "runtime.png"))
 
     out.append("### Run time (CPU seconds, best of N, startup-subtracted; x = relative to native)\n")
@@ -130,15 +147,16 @@ def main():
         fig, axs = plt.subplots(1, 2, figsize=(11, 3.8), dpi=160, gridspec_kw={"width_ratios": [1.15, 1]})
         ks = [k for k in kinds if k != "onepass-proc"]
         ks = sorted(ks, key=lambda k: -sq["mbps_min"][k])
-        hbar(axs[0], [LABEL[k] for k in ks], [sq["mbps_min"][k] for k in ks], [k == "onepass" for k in ks],
-             lambda v: f"{v:.0f} MB/s" if v >= 10 else f"{v:.1f} MB/s", "compile throughput, MB of .wasm per second (log scale)", log=True)
-        axs[0].set_title(f"Compiling sqlite.wasm ({sq['wasm_bytes'] / 1e6:.2f} MB)", loc="left", fontsize=11)
+        hbar(axs[0], [CLABEL[k] for k in ks], [sq["mbps_min"][k] for k in ks], [k == "onepass" for k in ks],
+             lambda v: f"{v:.0f} MB/s" if v >= 10 else f"{v:.1f} MB/s", "MB of .wasm per second, higher is better (log scale)", log=True)
+        axs[0].set_title(f"Compile throughput: sqlite.wasm ({sq['wasm_bytes'] / 1e6:.2f} MB), best of {c['meta']['rounds']}",
+                        loc="left", fontsize=11)
         t = c["ttfi_sqlite"]
         te = sorted([e for e in ["onepass", "wasm3", "winch", "cranelift", "liftoff", "native"] if e in t],
                     key=lambda e: t[e]["min_ms"])
         hbar(axs[1], [LABEL[e] for e in te], [t[e]["min_ms"] for e in te], [e == "onepass" for e in te],
-             lambda v: f"{v:.0f} ms" if v >= 10 else f"{v:.1f} ms", "process launch to exit, empty main (ms, log scale)", log=True)
-        axs[1].set_title("Time to first instruction: sqlite.wasm", loc="left", fontsize=11)
+             lambda v: f"{v:.0f} ms" if v >= 10 else f"{v:.1f} ms", "process launch to exit with an empty main, ms (log scale)", log=True)
+        axs[1].set_title(f"Time to first instruction: sqlite.wasm, best of {c['meta']['rounds']}", loc="left", fontsize=11)
         fig.tight_layout()
         fig.savefig(os.path.join(FIG, "compile_ttfi.png"))
 

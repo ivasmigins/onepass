@@ -1,0 +1,914 @@
+{
+ "meta": {
+  "cpu": "Apple M5 Pro",
+  "date": "2026-12-13 05:03",
+  "load_end": [
+   2.751953125,
+   3.31005859375,
+   6.59130859375
+  ],
+  "load_start": [
+   1.880859375,
+   7.12109375,
+   9.587890625
+  ],
+  "native_cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "node": "v26.11.1",
+  "node_flags": "--liftoff --liftoff-only --no-wasm-tier-up --no-wasm-dynamic-tiering --no-wasm-lazy-compilation --no-warnings",
+  "os": "macOS-27.0.1-arm64-arm-64bit",
+  "raw": "bench/results/raw/runtime-20261213-045624.jsonl",
+  "reps": {
+   "onepass": 9,
+   "onepass-guard": 9,
+   "onepass:none": 9,
+   "onepass:reglocals": 9,
+   "onepass:reglocals+fuse": 9
+  },
+  "startup_cpu_median_s": {
+   "onepass": 0.001547,
+   "onepass-guard": 0.0015869999999999999,
+   "onepass:none": 0.001558,
+   "onepass:reglocals": 0.001602,
+   "onepass:reglocals+fuse": 0.001576
+  },
+  "startup_wall_median_s": {
+   "onepass": 0.002810458999988441,
+   "onepass-guard": 0.0028741249999484353,
+   "onepass:none": 0.0028268329999718844,
+   "onepass:reglocals": 0.0029044999999996435,
+   "onepass:reglocals+fuse": 0.002880250000032447
+  },
+  "wasm3": "Wasm3 v0.9.0 on arm64-v8a",
+  "wasmtime": "wasmtime 51.0.1 (af889753a 2026-12-04)"
+ },
+ "results": {
+  "binarytrees": {
+   "onepass": {
+    "cpu_median_s": 0.389438,
+    "cpu_min_s": 0.384447,
+    "cpu_net_median_s": 0.387891,
+    "cpu_net_min_s": 0.38289999999999996,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.3911103749999967,
+    "wall_min_s": 0.3860452920000057,
+    "wall_net_median_s": 0.38829991600000824,
+    "wall_net_min_s": 0.38323483300001726
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.348377,
+    "cpu_min_s": 0.344067,
+    "cpu_net_median_s": 0.34679,
+    "cpu_net_min_s": 0.34248,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.35011416699998676,
+    "wall_min_s": 0.34577379099999916,
+    "wall_net_median_s": 0.34724004200003833,
+    "wall_net_min_s": 0.34289966600005073
+   },
+   "onepass:none": {
+    "cpu_median_s": 0.642813,
+    "cpu_min_s": 0.634598,
+    "cpu_net_median_s": 0.641255,
+    "cpu_net_min_s": 0.63304,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.6445296670000005,
+    "wall_min_s": 0.6366911250000271,
+    "wall_net_median_s": 0.6417028340000286,
+    "wall_net_min_s": 0.6338642920000552
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.44385499999999994,
+    "cpu_min_s": 0.437752,
+    "cpu_net_median_s": 0.44225299999999995,
+    "cpu_net_min_s": 0.43615,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.4458942919999913,
+    "wall_min_s": 0.4393077080000012,
+    "wall_net_median_s": 0.44298979199999167,
+    "wall_net_min_s": 0.43640320800000154
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.426197,
+    "cpu_min_s": 0.419568,
+    "cpu_net_median_s": 0.42462099999999997,
+    "cpu_net_min_s": 0.417992,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.42818929099999536,
+    "wall_min_s": 0.4216094170000133,
+    "wall_net_median_s": 0.4253090409999629,
+    "wall_net_min_s": 0.41872916699998086
+   }
+  },
+  "coremark": {
+   "onepass": {
+    "cpu_median_s": 0.441913,
+    "cpu_min_s": 0.43133,
+    "cpu_net_median_s": 0.440366,
+    "cpu_net_min_s": 0.42978299999999997,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.4438267080000031,
+    "wall_min_s": 0.4330617090000146,
+    "wall_net_median_s": 0.4410162490000147,
+    "wall_net_min_s": 0.4302512500000262
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.393469,
+    "cpu_min_s": 0.372449,
+    "cpu_net_median_s": 0.391882,
+    "cpu_net_min_s": 0.37086199999999997,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.3950668749999977,
+    "wall_min_s": 0.3743217499999787,
+    "wall_net_median_s": 0.3921927500000493,
+    "wall_net_min_s": 0.37144762500003026
+   },
+   "onepass:none": {
+    "cpu_median_s": 1.017888,
+    "cpu_min_s": 0.97712,
+    "cpu_net_median_s": 1.01633,
+    "cpu_net_min_s": 0.975562,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 1.0200962909999873,
+    "wall_min_s": 0.9792885840000167,
+    "wall_net_median_s": 1.0172694580000154,
+    "wall_net_min_s": 0.9764617510000448
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.496269,
+    "cpu_min_s": 0.48251999999999995,
+    "cpu_net_median_s": 0.494667,
+    "cpu_net_min_s": 0.48091799999999996,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.49806212500004676,
+    "wall_min_s": 0.4846020409999596,
+    "wall_net_median_s": 0.4951576250000471,
+    "wall_net_min_s": 0.48169754099996
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.45847699999999997,
+    "cpu_min_s": 0.44563099999999994,
+    "cpu_net_median_s": 0.45690099999999995,
+    "cpu_net_min_s": 0.4440549999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.45984345899999823,
+    "wall_min_s": 0.4479765000000384,
+    "wall_net_median_s": 0.4569632089999658,
+    "wall_net_min_s": 0.44509625000000597
+   }
+  },
+  "fannkuch": {
+   "onepass": {
+    "cpu_median_s": 0.130639,
+    "cpu_min_s": 0.12605799999999998,
+    "cpu_net_median_s": 0.129092,
+    "cpu_net_min_s": 0.12451099999999997,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.13220354200001339,
+    "wall_min_s": 0.12747908300002564,
+    "wall_net_median_s": 0.12939308300002494,
+    "wall_net_min_s": 0.1246686240000372
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.128044,
+    "cpu_min_s": 0.123043,
+    "cpu_net_median_s": 0.12645699999999999,
+    "cpu_net_min_s": 0.121456,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.12922324999999546,
+    "wall_min_s": 0.12440249999997377,
+    "wall_net_median_s": 0.12634912500004702,
+    "wall_net_min_s": 0.12152837500002533
+   },
+   "onepass:none": {
+    "cpu_median_s": 0.241478,
+    "cpu_min_s": 0.235834,
+    "cpu_net_median_s": 0.23992,
+    "cpu_net_min_s": 0.23427599999999998,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.24301891700000056,
+    "wall_min_s": 0.23734650000000101,
+    "wall_net_median_s": 0.24019208400002867,
+    "wall_net_min_s": 0.23451966700002913
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.136358,
+    "cpu_min_s": 0.132734,
+    "cpu_net_median_s": 0.13475600000000001,
+    "cpu_net_min_s": 0.131132,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.13791470900000036,
+    "wall_min_s": 0.13426795899999888,
+    "wall_net_median_s": 0.1350102090000007,
+    "wall_net_min_s": 0.13136345899999924
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.136109,
+    "cpu_min_s": 0.13080299999999997,
+    "cpu_net_median_s": 0.134533,
+    "cpu_net_min_s": 0.12922699999999998,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.13734054200000045,
+    "wall_min_s": 0.1325981660000366,
+    "wall_net_median_s": 0.134460291999968,
+    "wall_net_min_s": 0.12971791600000415
+   }
+  },
+  "mandelbrot": {
+   "onepass": {
+    "cpu_median_s": 0.844056,
+    "cpu_min_s": 0.825803,
+    "cpu_net_median_s": 0.8425090000000001,
+    "cpu_net_min_s": 0.824256,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.8460850419999986,
+    "wall_min_s": 0.8282364579999921,
+    "wall_net_median_s": 0.8432745830000101,
+    "wall_net_min_s": 0.8254259990000037
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.850402,
+    "cpu_min_s": 0.830711,
+    "cpu_net_median_s": 0.848815,
+    "cpu_net_min_s": 0.829124,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.8521658749999972,
+    "wall_min_s": 0.8327231669999833,
+    "wall_net_median_s": 0.8492917500000488,
+    "wall_net_min_s": 0.8298490420000348
+   },
+   "onepass:none": {
+    "cpu_median_s": 2.372414,
+    "cpu_min_s": 2.349233,
+    "cpu_net_median_s": 2.370856,
+    "cpu_net_min_s": 2.3476749999999997,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 2.375084041999969,
+    "wall_min_s": 2.352445457999977,
+    "wall_net_median_s": 2.372257208999997,
+    "wall_net_min_s": 2.349618625000005
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.8549619999999999,
+    "cpu_min_s": 0.834535,
+    "cpu_net_median_s": 0.8533599999999999,
+    "cpu_net_min_s": 0.832933,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.8567213750000064,
+    "wall_min_s": 0.8365453750000142,
+    "wall_net_median_s": 0.8538168750000068,
+    "wall_net_min_s": 0.8336408750000146
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.856231,
+    "cpu_min_s": 0.8378169999999999,
+    "cpu_net_median_s": 0.8546549999999999,
+    "cpu_net_min_s": 0.8362409999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.8582200419999992,
+    "wall_min_s": 0.8402672080000002,
+    "wall_net_median_s": 0.8553397919999668,
+    "wall_net_min_s": 0.8373869579999678
+   }
+  },
+  "nbody": {
+   "onepass": {
+    "cpu_median_s": 0.6565989999999999,
+    "cpu_min_s": 0.648909,
+    "cpu_net_median_s": 0.655052,
+    "cpu_net_min_s": 0.647362,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.6582083750000152,
+    "wall_min_s": 0.6509144579999884,
+    "wall_net_median_s": 0.6553979160000267,
+    "wall_net_min_s": 0.6481039989999999
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.559377,
+    "cpu_min_s": 0.55407,
+    "cpu_net_median_s": 0.55779,
+    "cpu_net_min_s": 0.552483,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.5610181670000003,
+    "wall_min_s": 0.5558291670000131,
+    "wall_net_median_s": 0.5581440420000519,
+    "wall_net_min_s": 0.5529550420000646
+   },
+   "onepass:none": {
+    "cpu_median_s": 1.4406269999999999,
+    "cpu_min_s": 1.416843,
+    "cpu_net_median_s": 1.439069,
+    "cpu_net_min_s": 1.4152850000000001,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 1.4429529999999886,
+    "wall_min_s": 1.4194047500000124,
+    "wall_net_median_s": 1.4401261670000167,
+    "wall_net_min_s": 1.4165779170000405
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.730564,
+    "cpu_min_s": 0.7225079999999999,
+    "cpu_net_median_s": 0.728962,
+    "cpu_net_min_s": 0.7209059999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.7327432500000128,
+    "wall_min_s": 0.7245734159999984,
+    "wall_net_median_s": 0.7298387500000132,
+    "wall_net_min_s": 0.7216689159999987
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.724428,
+    "cpu_min_s": 0.715213,
+    "cpu_net_median_s": 0.7228519999999999,
+    "cpu_net_min_s": 0.713637,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.7256782910000013,
+    "wall_min_s": 0.717318999999975,
+    "wall_net_median_s": 0.7227980409999688,
+    "wall_net_min_s": 0.7144387499999425
+   }
+  },
+  "pb-floyd-warshall": {
+   "onepass": {
+    "cpu_median_s": 0.633918,
+    "cpu_min_s": 0.627725,
+    "cpu_net_median_s": 0.632371,
+    "cpu_net_min_s": 0.626178,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.6359660829999996,
+    "wall_min_s": 0.629278333000002,
+    "wall_net_median_s": 0.6331556240000111,
+    "wall_net_min_s": 0.6264678740000136
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.36451300000000003,
+    "cpu_min_s": 0.36047399999999996,
+    "cpu_net_median_s": 0.362926,
+    "cpu_net_min_s": 0.35888699999999996,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.36600837500000694,
+    "wall_min_s": 0.3618915000000129,
+    "wall_net_median_s": 0.3631342500000585,
+    "wall_net_min_s": 0.3590173750000645
+   },
+   "onepass:none": {
+    "cpu_median_s": 1.666299,
+    "cpu_min_s": 1.647062,
+    "cpu_net_median_s": 1.664741,
+    "cpu_net_min_s": 1.645504,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 1.6690267080000183,
+    "wall_min_s": 1.6496310830000311,
+    "wall_net_median_s": 1.6661998750000464,
+    "wall_net_min_s": 1.6468042500000593
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.751486,
+    "cpu_min_s": 0.742952,
+    "cpu_net_median_s": 0.749884,
+    "cpu_net_min_s": 0.74135,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.7534640830000114,
+    "wall_min_s": 0.7449841249999736,
+    "wall_net_median_s": 0.7505595830000118,
+    "wall_net_min_s": 0.7420796249999739
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.6770579999999999,
+    "cpu_min_s": 0.6720579999999999,
+    "cpu_net_median_s": 0.6754819999999999,
+    "cpu_net_min_s": 0.6704819999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.679113000000001,
+    "wall_min_s": 0.6739384589999986,
+    "wall_net_median_s": 0.6762327499999685,
+    "wall_net_min_s": 0.6710582089999662
+   }
+  },
+  "pb-gemm": {
+   "onepass": {
+    "cpu_median_s": 0.8194359999999999,
+    "cpu_min_s": 0.808719,
+    "cpu_net_median_s": 0.817889,
+    "cpu_net_min_s": 0.807172,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.8221475000000282,
+    "wall_min_s": 0.8115844170000059,
+    "wall_net_median_s": 0.8193370410000398,
+    "wall_net_min_s": 0.8087739580000175
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.470757,
+    "cpu_min_s": 0.46573299999999995,
+    "cpu_net_median_s": 0.46917,
+    "cpu_net_min_s": 0.46414599999999995,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.472700666999998,
+    "wall_min_s": 0.46753095799999755,
+    "wall_net_median_s": 0.4698265420000496,
+    "wall_net_min_s": 0.4646568330000491
+   },
+   "onepass:none": {
+    "cpu_median_s": 1.230844,
+    "cpu_min_s": 1.218776,
+    "cpu_net_median_s": 1.229286,
+    "cpu_net_min_s": 1.2172180000000001,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 1.232767000000024,
+    "wall_min_s": 1.2212778750000552,
+    "wall_net_median_s": 1.229940167000052,
+    "wall_net_min_s": 1.2184510420000834
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.8940649999999999,
+    "cpu_min_s": 0.88281,
+    "cpu_net_median_s": 0.8924629999999999,
+    "cpu_net_min_s": 0.881208,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.8962949590000164,
+    "wall_min_s": 0.8850236670000413,
+    "wall_net_median_s": 0.8933904590000168,
+    "wall_net_min_s": 0.8821191670000417
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.8651329999999999,
+    "cpu_min_s": 0.8544209999999999,
+    "cpu_net_median_s": 0.8635569999999999,
+    "cpu_net_min_s": 0.8528449999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.867486332999988,
+    "wall_min_s": 0.8573379999999702,
+    "wall_net_median_s": 0.8646060829999556,
+    "wall_net_min_s": 0.8544577499999377
+   }
+  },
+  "pb-jacobi-2d": {
+   "onepass": {
+    "cpu_median_s": 0.725611,
+    "cpu_min_s": 0.716377,
+    "cpu_net_median_s": 0.724064,
+    "cpu_net_min_s": 0.7148300000000001,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.7275148340000044,
+    "wall_min_s": 0.7182062910000013,
+    "wall_net_median_s": 0.7247043750000159,
+    "wall_net_min_s": 0.7153958320000129
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.476581,
+    "cpu_min_s": 0.471117,
+    "cpu_net_median_s": 0.47499399999999997,
+    "cpu_net_min_s": 0.46953,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.4782872080000118,
+    "wall_min_s": 0.4728190840000366,
+    "wall_net_median_s": 0.47541308300006335,
+    "wall_net_min_s": 0.46994495900008815
+   },
+   "onepass:none": {
+    "cpu_median_s": 1.280373,
+    "cpu_min_s": 1.262538,
+    "cpu_net_median_s": 1.278815,
+    "cpu_net_min_s": 1.26098,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 1.283052792000035,
+    "wall_min_s": 1.2655977499999835,
+    "wall_net_median_s": 1.280225959000063,
+    "wall_net_min_s": 1.2627709170000117
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.739633,
+    "cpu_min_s": 0.73113,
+    "cpu_net_median_s": 0.738031,
+    "cpu_net_min_s": 0.729528,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.7419930000000079,
+    "wall_min_s": 0.7335847499999772,
+    "wall_net_median_s": 0.7390885000000083,
+    "wall_net_min_s": 0.7306802499999776
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.735754,
+    "cpu_min_s": 0.729886,
+    "cpu_net_median_s": 0.734178,
+    "cpu_net_min_s": 0.72831,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.7376489170000013,
+    "wall_min_s": 0.731911083,
+    "wall_net_median_s": 0.7347686669999689,
+    "wall_net_min_s": 0.7290308329999675
+   }
+  },
+  "pb-lu": {
+   "onepass": {
+    "cpu_median_s": 0.9564579999999999,
+    "cpu_min_s": 0.93647,
+    "cpu_net_median_s": 0.954911,
+    "cpu_net_min_s": 0.9349230000000001,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.9588336250000111,
+    "wall_min_s": 0.9388132500000097,
+    "wall_net_median_s": 0.9560231660000227,
+    "wall_net_min_s": 0.9360027910000213
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.7647390000000001,
+    "cpu_min_s": 0.753701,
+    "cpu_net_median_s": 0.763152,
+    "cpu_net_min_s": 0.752114,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.7679392919999941,
+    "wall_min_s": 0.7557189169999674,
+    "wall_net_median_s": 0.7650651670000457,
+    "wall_net_min_s": 0.752844792000019
+   },
+   "onepass:none": {
+    "cpu_median_s": 1.967778,
+    "cpu_min_s": 1.928817,
+    "cpu_net_median_s": 1.96622,
+    "cpu_net_min_s": 1.927259,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 1.9712004170000341,
+    "wall_min_s": 1.9323539999999753,
+    "wall_net_median_s": 1.9683735840000622,
+    "wall_net_min_s": 1.9295271670000034
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 1.012604,
+    "cpu_min_s": 0.98343,
+    "cpu_net_median_s": 1.011002,
+    "cpu_net_min_s": 0.981828,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 1.0145012090000023,
+    "wall_min_s": 0.9856058749999761,
+    "wall_net_median_s": 1.0115967090000026,
+    "wall_net_min_s": 0.9827013749999765
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.9799019999999999,
+    "cpu_min_s": 0.957472,
+    "cpu_net_median_s": 0.9783259999999999,
+    "cpu_net_min_s": 0.955896,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.9820394580000027,
+    "wall_min_s": 0.9599635409999792,
+    "wall_net_median_s": 0.9791592079999702,
+    "wall_net_min_s": 0.9570832909999467
+   }
+  },
+  "pb-seidel-2d": {
+   "onepass": {
+    "cpu_median_s": 0.575976,
+    "cpu_min_s": 0.540413,
+    "cpu_net_median_s": 0.5744290000000001,
+    "cpu_net_min_s": 0.5388660000000001,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.5777678750000028,
+    "wall_min_s": 0.5421765829999572,
+    "wall_net_median_s": 0.5749574160000144,
+    "wall_net_min_s": 0.5393661239999687
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.5458,
+    "cpu_min_s": 0.533345,
+    "cpu_net_median_s": 0.544213,
+    "cpu_net_min_s": 0.531758,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.5477929169999811,
+    "wall_min_s": 0.5351550419999853,
+    "wall_net_median_s": 0.5449187920000327,
+    "wall_net_min_s": 0.5322809170000369
+   },
+   "onepass:none": {
+    "cpu_median_s": 0.729545,
+    "cpu_min_s": 0.694194,
+    "cpu_net_median_s": 0.727987,
+    "cpu_net_min_s": 0.692636,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.7320284170000093,
+    "wall_min_s": 0.6960438750000435,
+    "wall_net_median_s": 0.7292015840000374,
+    "wall_net_min_s": 0.6932170420000716
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.567012,
+    "cpu_min_s": 0.5407019999999999,
+    "cpu_net_median_s": 0.56541,
+    "cpu_net_min_s": 0.5390999999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.568817958000011,
+    "wall_min_s": 0.5425267089999579,
+    "wall_net_median_s": 0.5659134580000114,
+    "wall_net_min_s": 0.5396222089999583
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.555867,
+    "cpu_min_s": 0.539687,
+    "cpu_net_median_s": 0.554291,
+    "cpu_net_min_s": 0.538111,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.5578413749999811,
+    "wall_min_s": 0.5417268329999843,
+    "wall_net_median_s": 0.5549611249999487,
+    "wall_net_min_s": 0.5388465829999518
+   }
+  },
+  "quicksort": {
+   "onepass": {
+    "cpu_median_s": 0.428789,
+    "cpu_min_s": 0.421473,
+    "cpu_net_median_s": 0.42724199999999996,
+    "cpu_net_min_s": 0.41992599999999997,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.43095962499998564,
+    "wall_min_s": 0.4237866249999911,
+    "wall_net_median_s": 0.4281491659999972,
+    "wall_net_min_s": 0.42097616600000265
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.42418599999999995,
+    "cpu_min_s": 0.415191,
+    "cpu_net_median_s": 0.42259899999999995,
+    "cpu_net_min_s": 0.41360399999999997,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.4263095000000021,
+    "wall_min_s": 0.4174398339999925,
+    "wall_net_median_s": 0.4234353750000537,
+    "wall_net_min_s": 0.4145657090000441
+   },
+   "onepass:none": {
+    "cpu_median_s": 0.7412559999999999,
+    "cpu_min_s": 0.721533,
+    "cpu_net_median_s": 0.739698,
+    "cpu_net_min_s": 0.719975,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.743595082999974,
+    "wall_min_s": 0.7236348750000161,
+    "wall_net_median_s": 0.7407682500000021,
+    "wall_net_min_s": 0.7208080420000442
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.48342999999999997,
+    "cpu_min_s": 0.47266699999999995,
+    "cpu_net_median_s": 0.481828,
+    "cpu_net_min_s": 0.47106499999999996,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.48533958299998403,
+    "wall_min_s": 0.4747719590000088,
+    "wall_net_median_s": 0.4824350829999844,
+    "wall_net_min_s": 0.47186745900000915
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.45628199999999997,
+    "cpu_min_s": 0.4428949999999999,
+    "cpu_net_median_s": 0.45470599999999994,
+    "cpu_net_min_s": 0.4413189999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.458313167,
+    "wall_min_s": 0.44500058300002365,
+    "wall_net_median_s": 0.4554329169999676,
+    "wall_net_min_s": 0.4421203329999912
+   }
+  },
+  "sha256": {
+   "onepass": {
+    "cpu_median_s": 0.442306,
+    "cpu_min_s": 0.43765,
+    "cpu_net_median_s": 0.44075899999999996,
+    "cpu_net_min_s": 0.43610299999999996,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.44385875000000397,
+    "wall_min_s": 0.43935195899996415,
+    "wall_net_median_s": 0.4410482910000155,
+    "wall_net_min_s": 0.4365414999999757
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.38480099999999995,
+    "cpu_min_s": 0.38195399999999996,
+    "cpu_net_median_s": 0.38321399999999994,
+    "cpu_net_min_s": 0.38036699999999996,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.38602820799999904,
+    "wall_min_s": 0.3838166669999623,
+    "wall_net_median_s": 0.3831540830000506,
+    "wall_net_min_s": 0.3809425420000139
+   },
+   "onepass:none": {
+    "cpu_median_s": 0.9174669999999999,
+    "cpu_min_s": 0.9095219999999999,
+    "cpu_net_median_s": 0.915909,
+    "cpu_net_min_s": 0.907964,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.9196594160000018,
+    "wall_min_s": 0.9118817080000099,
+    "wall_net_median_s": 0.9168325830000299,
+    "wall_net_min_s": 0.909054875000038
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.481052,
+    "cpu_min_s": 0.47706299999999996,
+    "cpu_net_median_s": 0.47945,
+    "cpu_net_min_s": 0.47546099999999997,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.48300254200000836,
+    "wall_min_s": 0.47867645799999536,
+    "wall_net_median_s": 0.4800980420000087,
+    "wall_net_min_s": 0.4757719579999957
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.504877,
+    "cpu_min_s": 0.500219,
+    "cpu_net_median_s": 0.503301,
+    "cpu_net_min_s": 0.49864299999999995,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.5061336670000003,
+    "wall_min_s": 0.5020719579999877,
+    "wall_net_median_s": 0.5032534169999678,
+    "wall_net_min_s": 0.49919170799995527
+   }
+  },
+  "spectral": {
+   "onepass": {
+    "cpu_median_s": 0.407485,
+    "cpu_min_s": 0.391458,
+    "cpu_net_median_s": 0.40593799999999997,
+    "cpu_net_min_s": 0.38991099999999995,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.40895491700001685,
+    "wall_min_s": 0.39310295799998585,
+    "wall_net_median_s": 0.4061444580000284,
+    "wall_net_min_s": 0.3902924989999974
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.40426799999999996,
+    "cpu_min_s": 0.389551,
+    "cpu_net_median_s": 0.40268099999999996,
+    "cpu_net_min_s": 0.387964,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.40616708400000334,
+    "wall_min_s": 0.3910167500000057,
+    "wall_net_median_s": 0.4032929590000549,
+    "wall_net_min_s": 0.38814262500005725
+   },
+   "onepass:none": {
+    "cpu_median_s": 0.522584,
+    "cpu_min_s": 0.510199,
+    "cpu_net_median_s": 0.5210260000000001,
+    "cpu_net_min_s": 0.508641,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.5244314579999809,
+    "wall_min_s": 0.5118327499999964,
+    "wall_net_median_s": 0.521604625000009,
+    "wall_net_min_s": 0.5090059170000245
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.40807299999999996,
+    "cpu_min_s": 0.392605,
+    "cpu_net_median_s": 0.40647099999999997,
+    "cpu_net_min_s": 0.391003,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.4099706249999997,
+    "wall_min_s": 0.3943080840000448,
+    "wall_net_median_s": 0.40706612500000006,
+    "wall_net_min_s": 0.39140358400004516
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.405615,
+    "cpu_min_s": 0.390094,
+    "cpu_net_median_s": 0.404039,
+    "cpu_net_min_s": 0.388518,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.4073854170000004,
+    "wall_min_s": 0.39172912499998347,
+    "wall_net_median_s": 0.40450516699996797,
+    "wall_net_min_s": 0.388848874999951
+   }
+  },
+  "sqlite": {
+   "onepass": {
+    "cpu_median_s": 0.6753239999999999,
+    "cpu_min_s": 0.658557,
+    "cpu_net_median_s": 0.673777,
+    "cpu_net_min_s": 0.65701,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.678708916000005,
+    "wall_min_s": 0.6620189169999549,
+    "wall_net_median_s": 0.6758984570000166,
+    "wall_net_min_s": 0.6592084579999664
+   },
+   "onepass-guard": {
+    "cpu_median_s": 0.607542,
+    "cpu_min_s": 0.5928019999999999,
+    "cpu_net_median_s": 0.605955,
+    "cpu_net_min_s": 0.5912149999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.6109307499999943,
+    "wall_min_s": 0.5959151669999869,
+    "wall_net_median_s": 0.6080566250000459,
+    "wall_net_min_s": 0.5930410420000385
+   },
+   "onepass:none": {
+    "cpu_median_s": 1.071999,
+    "cpu_min_s": 1.0578130000000001,
+    "cpu_net_median_s": 1.070441,
+    "cpu_net_min_s": 1.0562550000000002,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 1.075581833000001,
+    "wall_min_s": 1.061967750000008,
+    "wall_net_median_s": 1.0727550000000292,
+    "wall_net_min_s": 1.059140917000036
+   },
+   "onepass:reglocals": {
+    "cpu_median_s": 0.736346,
+    "cpu_min_s": 0.7038009999999999,
+    "cpu_net_median_s": 0.734744,
+    "cpu_net_min_s": 0.7021989999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.739212000000002,
+    "wall_min_s": 0.7069166250000194,
+    "wall_net_median_s": 0.7363075000000023,
+    "wall_net_min_s": 0.7040121250000198
+   },
+   "onepass:reglocals+fuse": {
+    "cpu_median_s": 0.6881929999999999,
+    "cpu_min_s": 0.6780729999999999,
+    "cpu_net_median_s": 0.6866169999999999,
+    "cpu_net_min_s": 0.6764969999999999,
+    "n": 9,
+    "ok": true,
+    "wall_median_s": 0.6911779999999794,
+    "wall_min_s": 0.6812360000000126,
+    "wall_net_median_s": 0.688297749999947,
+    "wall_net_min_s": 0.6783557499999802
+   }
+  }
+ }
+}

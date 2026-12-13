@@ -1,0 +1,662 @@
+{
+ "compile": {
+  "binarytrees": {
+   "code_bytes": {
+    "cranelift": 36052,
+    "onepass": 55664,
+    "onepass_total": 56756,
+    "winch": 86456
+   },
+   "code_section_bytes": 24944,
+   "compile_ms": {
+    "cranelift": 5.737082999999643,
+    "cranelift-1t": 12.050583999999809,
+    "liftoff": 0.36554100000000034,
+    "liftoff-1t": 0.7580000000000009,
+    "onepass": 0.2074,
+    "onepass-proc": 0.266916999999367,
+    "winch": 0.7762080000013327,
+    "winch-1t": 1.6460839999972166
+   },
+   "compile_ms_min": {
+    "cranelift": 5.476582999998314,
+    "cranelift-1t": 11.655667000001202,
+    "liftoff": 0.3566670000000016,
+    "liftoff-1t": 0.7490420000000029,
+    "onepass": 0.2053,
+    "onepass-proc": 0.012707999999861386,
+    "winch": 0.4988330000017527,
+    "winch-1t": 1.1990839999995728
+   },
+   "mb_per_s": {
+    "cranelift": 4.88331788123019,
+    "cranelift-1t": 2.3248665790803535,
+    "liftoff": 76.64256540306005,
+    "liftoff-1t": 36.96042216358835,
+    "onepass": 135.08196721311475,
+    "onepass-proc": 104.96146742270608,
+    "winch": 36.093418258961385,
+    "winch-1t": 17.019787568585425
+   },
+   "wasm_bytes": 28016
+  },
+  "coremark": {
+   "code_bytes": {
+    "cranelift": 50260,
+    "onepass": 82004,
+    "onepass_total": 83476,
+    "winch": 124912
+   },
+   "code_section_bytes": 36352,
+   "compile_ms": {
+    "cranelift": 6.232999999998157,
+    "cranelift-1t": 16.59758400000044,
+    "liftoff": 0.38000000000000256,
+    "liftoff-1t": 1.0392500000000027,
+    "onepass": 0.305,
+    "onepass-proc": 0.408541999998846,
+    "winch": 0.8107500000020806,
+    "winch-1t": 2.116791999999812
+   },
+   "compile_ms_min": {
+    "cranelift": 5.73999999999808,
+    "cranelift-1t": 16.419416999999825,
+    "liftoff": 0.36887500000000095,
+    "liftoff-1t": 1.0038750000000007,
+    "onepass": 0.294,
+    "onepass-proc": 0.2240839999991806,
+    "winch": 0.6953750000029402,
+    "winch-1t": 1.91354200000049
+   },
+   "mb_per_s": {
+    "cranelift": 6.664848387616282,
+    "cranelift-1t": 2.5028943971603876,
+    "liftoff": 109.32105263157821,
+    "liftoff-1t": 39.97305749338455,
+    "onepass": 136.2032786885246,
+    "onepass-proc": 101.68354783625024,
+    "winch": 51.23897625642108,
+    "winch-1t": 19.624979686243947
+   },
+   "wasm_bytes": 41542
+  },
+  "fannkuch": {
+   "code_bytes": {
+    "cranelift": 26576,
+    "onepass": 38360,
+    "onepass_total": 39412,
+    "winch": 62256
+   },
+   "code_section_bytes": 17072,
+   "compile_ms": {
+    "cranelift": 5.571749999997877,
+    "cranelift-1t": 9.148291000000697,
+    "liftoff": 0.36062499999999886,
+    "liftoff-1t": 0.6210419999999992,
+    "onepass": 0.1507,
+    "onepass-proc": 0.24458299999707833,
+    "winch": 0.695249999999703,
+    "winch-1t": 1.4445839999996934
+   },
+   "compile_ms_min": {
+    "cranelift": 5.368290999998138,
+    "cranelift-1t": 8.845458999999778,
+    "liftoff": 0.3541249999999998,
+    "liftoff-1t": 0.6081250000000011,
+    "onepass": 0.1478,
+    "onepass-proc": -0.07850000000075852,
+    "winch": 0.5002080000018339,
+    "winch-1t": 0.8700829999996884
+   },
+   "mb_per_s": {
+    "cranelift": 3.5940234217270395,
+    "cranelift-1t": 2.188933430298454,
+    "liftoff": 55.528596187175225,
+    "liftoff-1t": 32.244196044712,
+    "onepass": 132.87989382879894,
+    "onepass-proc": 81.87404684806062,
+    "winch": 28.80258899677606,
+    "winch-1t": 13.862122244192273
+   },
+   "wasm_bytes": 20025
+  },
+  "mandelbrot": {
+   "code_bytes": {
+    "cranelift": 25624,
+    "onepass": 35688,
+    "onepass_total": 36740,
+    "winch": 58260
+   },
+   "code_section_bytes": 16106,
+   "compile_ms": {
+    "cranelift": 5.629873999997592,
+    "cranelift-1t": 9.339708000000613,
+    "liftoff": 0.3564589999999992,
+    "liftoff-1t": 0.6020000000000003,
+    "onepass": 0.1459,
+    "onepass-proc": 0.022583999998992965,
+    "winch": 0.8253750000015714,
+    "winch-1t": 1.077000999998745
+   },
+   "compile_ms_min": {
+    "cranelift": 5.282541999996226,
+    "cranelift-1t": 8.906375000000466,
+    "liftoff": 0.34937499999999844,
+    "liftoff-1t": 0.5871670000000009,
+    "onepass": 0.1426,
+    "onepass-proc": -0.23366699999982643,
+    "winch": 0.5208330000012751,
+    "winch-1t": 0.7997090000007034
+   },
+   "mb_per_s": {
+    "cranelift": 3.385155689098575,
+    "cranelift-1t": 2.0405348861012302,
+    "liftoff": 53.46477434992536,
+    "liftoff-1t": 31.65780730897008,
+    "onepass": 130.6237148732008,
+    "onepass-proc": 843.8717676607247,
+    "winch": 23.090110555764003,
+    "winch-1t": 17.695433894696666
+   },
+   "wasm_bytes": 19058
+  },
+  "nbody": {
+   "code_bytes": {
+    "cranelift": 27472,
+    "onepass": 40176,
+    "onepass_total": 41220,
+    "winch": 63572
+   },
+   "code_section_bytes": 17752,
+   "compile_ms": {
+    "cranelift": 5.701332999997533,
+    "cranelift-1t": 9.315165999998598,
+    "liftoff": 0.36049999999999827,
+    "liftoff-1t": 0.6201669999999986,
+    "onepass": 0.1546,
+    "onepass-proc": 0.20658299999709584,
+    "winch": 1.1135410000022716,
+    "winch-1t": 1.3911669999995269
+   },
+   "compile_ms_min": {
+    "cranelift": 5.197832999996876,
+    "cranelift-1t": 9.037165999999708,
+    "liftoff": 0.35491700000000037,
+    "liftoff-1t": 0.6017919999999997,
+    "onepass": 0.1514,
+    "onepass-proc": -0.07950000000178647,
+    "winch": 0.4788740000005731,
+    "winch-1t": 1.207166999999565
+   },
+   "mb_per_s": {
+    "cranelift": 3.677911814659673,
+    "cranelift-1t": 2.2510602602254384,
+    "liftoff": 58.16643550624162,
+    "liftoff-1t": 33.811860353743505,
+    "onepass": 135.63389391979302,
+    "onepass-proc": 101.50399597399004,
+    "winch": 18.830918663935343,
+    "winch-1t": 15.072956733452658
+   },
+   "wasm_bytes": 20969
+  },
+  "pb-floyd-warshall": {
+   "code_bytes": {
+    "cranelift": 40708,
+    "onepass": 63536,
+    "onepass_total": 64820,
+    "winch": 98260
+   },
+   "code_section_bytes": 27929,
+   "compile_ms": {
+    "cranelift": 6.1386659999982385,
+    "cranelift-1t": 13.098791000000887,
+    "liftoff": 0.3697090000000003,
+    "liftoff-1t": 0.8333330000000032,
+    "onepass": 0.2351,
+    "onepass-proc": 0.5340419999981805,
+    "winch": 1.1872080000010499,
+    "winch-1t": 1.859167000000106
+   },
+   "compile_ms_min": {
+    "cranelift": 5.830249999998927,
+    "cranelift-1t": 13.038958000000989,
+    "liftoff": 0.3620829999999984,
+    "liftoff-1t": 0.8136249999999983,
+    "onepass": 0.228,
+    "onepass-proc": 0.4666669999995321,
+    "winch": 0.9121660000017684,
+    "winch-1t": 1.6292089999998538
+   },
+   "mb_per_s": {
+    "cranelift": 5.096547034813261,
+    "cranelift-1t": 2.388464706399078,
+    "liftoff": 84.62331184796685,
+    "liftoff-1t": 37.54321501728587,
+    "onepass": 133.0752871118673,
+    "onepass-proc": 58.58340729775298,
+    "winch": 26.352585225143642,
+    "winch-1t": 16.82796650327712
+   },
+   "wasm_bytes": 31286
+  },
+  "pb-gemm": {
+   "code_bytes": {
+    "cranelift": 41288,
+    "onepass": 64408,
+    "onepass_total": 65700,
+    "winch": 99132
+   },
+   "code_section_bytes": 28423,
+   "compile_ms": {
+    "cranelift": 6.046373999998522,
+    "cranelift-1t": 13.260666000000754,
+    "liftoff": 0.3680829999999986,
+    "liftoff-1t": 0.8414999999999999,
+    "onepass": 0.2361,
+    "onepass-proc": 0.4910420000001636,
+    "winch": 1.1158330000018424,
+    "winch-1t": 1.9056669999999443
+   },
+   "compile_ms_min": {
+    "cranelift": 5.762915999998119,
+    "cranelift-1t": 12.859833000000709,
+    "liftoff": 0.35754200000000047,
+    "liftoff-1t": 0.8265419999999999,
+    "onepass": 0.232,
+    "onepass-proc": 0.14129199999945996,
+    "winch": 0.5101660000015329,
+    "winch-1t": 1.4354579999995565
+   },
+   "mb_per_s": {
+    "cranelift": 5.256042712542719,
+    "cranelift-1t": 2.396561379345366,
+    "liftoff": 86.33922240364299,
+    "liftoff-1t": 37.76589423648248,
+    "onepass": 134.6039813638289,
+    "onepass-proc": 64.71951482763066,
+    "winch": 28.480964445349375,
+    "winch-1t": 16.676575708138376
+   },
+   "wasm_bytes": 31780
+  },
+  "pb-jacobi-2d": {
+   "code_bytes": {
+    "cranelift": 40824,
+    "onepass": 63784,
+    "onepass_total": 65076,
+    "winch": 98492
+   },
+   "code_section_bytes": 28078,
+   "compile_ms": {
+    "cranelift": 6.139832999998873,
+    "cranelift-1t": 13.21654200000033,
+    "liftoff": 0.3679590000000026,
+    "liftoff-1t": 0.8427499999999988,
+    "onepass": 0.2325,
+    "onepass-proc": 0.36595899999936066,
+    "winch": 0.7992910000021727,
+    "winch-1t": 2.043958999999873
+   },
+   "compile_ms_min": {
+    "cranelift": 5.844207999999185,
+    "cranelift-1t": 12.953333000000455,
+    "liftoff": 0.36299999999999955,
+    "liftoff-1t": 0.8304580000000001,
+    "onepass": 0.2278,
+    "onepass-proc": -0.13987400000115002,
+    "winch": 0.5815000000026771,
+    "winch-1t": 1.721375000000691
+   },
+   "mb_per_s": {
+    "cranelift": 5.119846093534753,
+    "cranelift-1t": 2.3784587526751864,
+    "liftoff": 85.43071374799848,
+    "liftoff-1t": 37.3005043013943,
+    "onepass": 135.2043010752688,
+    "onepass-proc": 85.89760055103145,
+    "winch": 39.328604976053214,
+    "winch-1t": 15.379467004965338
+   },
+   "wasm_bytes": 31435
+  },
+  "pb-lu": {
+   "code_bytes": {
+    "cranelift": 41944,
+    "onepass": 66052,
+    "onepass_total": 67348,
+    "winch": 101656
+   },
+   "code_section_bytes": 29180,
+   "compile_ms": {
+    "cranelift": 6.024999999997505,
+    "cranelift-1t": 13.56645799999967,
+    "liftoff": 0.370375000000001,
+    "liftoff-1t": 0.8675840000000008,
+    "onepass": 0.2459,
+    "onepass-proc": 0.22562600000064492,
+    "winch": 0.7660000000022649,
+    "winch-1t": 1.8967509999994192
+   },
+   "compile_ms_min": {
+    "cranelift": 5.369624999998379,
+    "cranelift-1t": 13.440500000000632,
+    "liftoff": 0.3617910000000002,
+    "liftoff-1t": 0.8550830000000005,
+    "onepass": 0.2424,
+    "onepass-proc": 0.1243749999995103,
+    "winch": 0.5212490000023884,
+    "winch-1t": 1.8007510000010996
+   },
+   "mb_per_s": {
+    "cranelift": 5.400829875520909,
+    "cranelift-1t": 2.398562690423749,
+    "liftoff": 87.8569017887274,
+    "liftoff-1t": 37.506454706403034,
+    "onepass": 132.33021553477022,
+    "onepass-proc": 144.2209674412833,
+    "winch": 42.480417754443586,
+    "winch-1t": 17.155651954320817
+   },
+   "wasm_bytes": 32540
+  },
+  "pb-seidel-2d": {
+   "code_bytes": {
+    "cranelift": 40652,
+    "onepass": 63648,
+    "onepass_total": 64948,
+    "winch": 98300
+   },
+   "code_section_bytes": 27967,
+   "compile_ms": {
+    "cranelift": 5.9034989999986465,
+    "cranelift-1t": 13.355375000001501,
+    "liftoff": 0.36783300000000096,
+    "liftoff-1t": 0.8366669999999985,
+    "onepass": 0.2325,
+    "onepass-proc": 0.21629200000106152,
+    "winch": 0.8824570000030008,
+    "winch-1t": 1.8512919999995603
+   },
+   "compile_ms_min": {
+    "cranelift": 5.549248999998202,
+    "cranelift-1t": 12.91045800000079,
+    "liftoff": 0.3599589999999999,
+    "liftoff-1t": 0.830957999999999,
+    "onepass": 0.227,
+    "onepass-proc": -0.00504200000150945,
+    "winch": 0.4099990000039355,
+    "winch-1t": 1.4540000000007325
+   },
+   "mb_per_s": {
+    "cranelift": 5.306005811131191,
+    "cranelift-1t": 2.345422723060676,
+    "liftoff": 85.1582103835162,
+    "liftoff-1t": 37.439028908753485,
+    "onepass": 134.7268817204301,
+    "onepass-proc": 144.82273962904898,
+    "winch": 35.49634713067434,
+    "winch-1t": 16.920075277161807
+   },
+   "wasm_bytes": 31324
+  },
+  "quicksort": {
+   "code_bytes": {
+    "cranelift": 35264,
+    "onepass": 53464,
+    "onepass_total": 54548,
+    "winch": 82880
+   },
+   "code_section_bytes": 23863,
+   "compile_ms": {
+    "cranelift": 5.821457999998003,
+    "cranelift-1t": 11.748416000001427,
+    "liftoff": 0.3648750000000014,
+    "liftoff-1t": 0.7530839999999994,
+    "onepass": 0.2072,
+    "onepass-proc": 0.48595899999881453,
+    "winch": 0.8827080000022303,
+    "winch-1t": 1.9420419999995886
+   },
+   "compile_ms_min": {
+    "cranelift": 5.647915999998254,
+    "cranelift-1t": 11.391875000000606,
+    "liftoff": 0.3619160000000008,
+    "liftoff-1t": 0.7412080000000003,
+    "onepass": 0.2045,
+    "onepass-proc": -0.04662499999952274,
+    "winch": 0.64704100000057,
+    "winch-1t": 1.4199579999996104
+   },
+   "mb_per_s": {
+    "cranelift": 4.612074844482123,
+    "cranelift-1t": 2.285329358442597,
+    "liftoff": 73.58410414525495,
+    "liftoff-1t": 35.652065373849425,
+    "onepass": 129.58011583011583,
+    "onepass-proc": 55.24951693469099,
+    "winch": 30.416627015878596,
+    "winch-1t": 13.825138694222725
+   },
+   "wasm_bytes": 26849
+  },
+  "sha256": {
+   "code_bytes": {
+    "cranelift": 33528,
+    "onepass": 51096,
+    "onepass_total": 52148,
+    "winch": 78308
+   },
+   "code_section_bytes": 23062,
+   "compile_ms": {
+    "cranelift": 6.149624999999048,
+    "cranelift-1t": 11.31958400000066,
+    "liftoff": 0.365000000000002,
+    "liftoff-1t": 0.7288749999999986,
+    "onepass": 0.195,
+    "onepass-proc": 0.19850099999896287,
+    "winch": 0.7771250000025987,
+    "winch-1t": 1.7278339999986514
+   },
+   "compile_ms_min": {
+    "cranelift": 5.353748999997521,
+    "cranelift-1t": 11.008125000000035,
+    "liftoff": 0.3597500000000018,
+    "liftoff-1t": 0.7240000000000002,
+    "onepass": 0.1938,
+    "onepass-proc": -0.043208000000738433,
+    "winch": 0.38633300000201487,
+    "winch-1t": 1.139334000000325
+   },
+   "mb_per_s": {
+    "cranelift": 4.2739191414117235,
+    "cranelift-1t": 2.3219051159475885,
+    "liftoff": 72.0082191780818,
+    "liftoff-1t": 36.059681015263315,
+    "onepass": 134.7846153846154,
+    "onepass-proc": 132.407393414327,
+    "winch": 33.82081389726506,
+    "winch-1t": 15.211530737339649
+   },
+   "wasm_bytes": 26283
+  },
+  "spectral": {
+   "code_bytes": {
+    "cranelift": 33584,
+    "onepass": 51092,
+    "onepass_total": 52148,
+    "winch": 78536
+   },
+   "code_section_bytes": 23288,
+   "compile_ms": {
+    "cranelift": 5.762832999996803,
+    "cranelift-1t": 11.236709000000289,
+    "liftoff": 0.36229099999999903,
+    "liftoff-1t": 0.7319169999999993,
+    "onepass": 0.2018,
+    "onepass-proc": 0.4662919999995907,
+    "winch": 0.953416000001539,
+    "winch-1t": 1.6034590000000293
+   },
+   "compile_ms_min": {
+    "cranelift": 5.138415999998092,
+    "cranelift-1t": 11.107917000002132,
+    "liftoff": 0.3552090000000021,
+    "liftoff-1t": 0.7212910000000008,
+    "onepass": 0.1945,
+    "onepass-proc": 0.03841699999895809,
+    "winch": 0.3105820000026682,
+    "winch-1t": 1.315500000000469
+   },
+   "mb_per_s": {
+    "cranelift": 4.552795474034134,
+    "cranelift-1t": 2.334936323437701,
+    "liftoff": 72.41968472857474,
+    "liftoff-1t": 35.84696078926986,
+    "onepass": 130.01486620416253,
+    "onepass-proc": 56.26731747493637,
+    "winch": 27.51894241334071,
+    "winch-1t": 16.362750778161164
+   },
+   "wasm_bytes": 26237
+  },
+  "sqlite": {
+   "code_bytes": {
+    "cranelift": 1660728,
+    "onepass": 2731520,
+    "onepass_total": 2742960,
+    "winch": 4232140
+   },
+   "code_section_bytes": 1051322,
+   "compile_ms": {
+    "cranelift": 50.31908299999799,
+    "cranelift-1t": 469.73879099999925,
+    "liftoff": 6.361125000000001,
+    "liftoff-1t": 23.537292,
+    "onepass": 9.1943,
+    "onepass-proc": 10.178541999998458,
+    "winch": 12.393333000002116,
+    "winch-1t": 58.8406670000019
+   },
+   "compile_ms_min": {
+    "cranelift": 47.480499999998926,
+    "cranelift-1t": 466.74254200000047,
+    "liftoff": 6.015916000000001,
+    "liftoff-1t": 23.296959,
+    "onepass": 9.1491,
+    "onepass-proc": 9.740957999998301,
+    "winch": 11.867166000001816,
+    "winch-1t": 58.43425099999955
+   },
+   "mb_per_s": {
+    "cranelift": 22.211513671662992,
+    "cranelift-1t": 2.379328727824826,
+    "liftoff": 175.70209672031282,
+    "liftoff-1t": 47.48477437421433,
+    "onepass": 121.56042330574377,
+    "onepass-proc": 109.80580519294112,
+    "winch": 90.18260059661185,
+    "winch-1t": 18.994737092289657
+   },
+   "wasm_bytes": 1117663
+  }
+ },
+ "meta": {
+  "cpu": "Apple M5 Pro",
+  "date": "2026-12-13 05:04",
+  "empty_baseline_ms": {
+   "cranelift": 5.187417000001915,
+   "cranelift-1t": 4.830249999999481,
+   "liftoff": 0.12883400000000123,
+   "liftoff-1t": 0.1215420000000016,
+   "onepass": 0.0131,
+   "onepass-proc": 2.6535830000007365,
+   "winch": 4.949833999997821,
+   "winch-1t": 4.746208000000252
+  },
+  "load_end": [
+   2.72900390625,
+   3.248046875,
+   6.4541015625
+  ],
+  "node": "v26.11.1",
+  "node_flags": "--liftoff --liftoff-only --no-wasm-tier-up --no-wasm-dynamic-tiering --no-wasm-lazy-compilation --no-warnings",
+  "rounds": 7,
+  "wasm3": "Wasm3 v0.9.0 on arm64-v8a",
+  "wasmtime": "wasmtime 51.0.1 (af889753a 2026-12-04)"
+ },
+ "ttfi_empty": {
+  "cranelift": {
+   "median_ms": 5.371792000001818,
+   "min_ms": 5.128833000000554,
+   "n": 7
+  },
+  "liftoff": {
+   "median_ms": 75.83775000000159,
+   "min_ms": 75.47808300000014,
+   "n": 7
+  },
+  "native": {
+   "median_ms": 2.616291999999021,
+   "min_ms": 1.9800829999994107,
+   "n": 7
+  },
+  "onepass": {
+   "median_ms": 2.524166000000605,
+   "min_ms": 2.3908749999996814,
+   "n": 7
+  },
+  "onepass-interp": {
+   "median_ms": 2.589665999998658,
+   "min_ms": 2.533290999998883,
+   "n": 7
+  },
+  "wasm3": {
+   "median_ms": 3.5099580000022,
+   "min_ms": 3.419167000000556,
+   "n": 7
+  },
+  "winch": {
+   "median_ms": 5.479666999999466,
+   "min_ms": 5.204249999998467,
+   "n": 7
+  }
+ },
+ "ttfi_sqlite": {
+  "cranelift": {
+   "median_ms": 56.43766700000086,
+   "min_ms": 53.18933299999884,
+   "n": 7
+  },
+  "liftoff": {
+   "median_ms": 83.72245800000044,
+   "min_ms": 82.47683299999764,
+   "n": 7
+  },
+  "native": {
+   "median_ms": 2.601082999998283,
+   "min_ms": 2.3194999999986976,
+   "n": 7
+  },
+  "onepass": {
+   "median_ms": 12.769084000002096,
+   "min_ms": 12.684207999999586,
+   "n": 7
+  },
+  "onepass-interp": {
+   "median_ms": 6.191541999999828,
+   "min_ms": 5.983541999999176,
+   "n": 7
+  },
+  "wasm3": {
+   "median_ms": 4.076166000000825,
+   "min_ms": 3.8850420000002828,
+   "n": 7
+  },
+  "winch": {
+   "median_ms": 18.119040999998504,
+   "min_ms": 17.225332999998955,
+   "n": 7
+  }
+ }
+}

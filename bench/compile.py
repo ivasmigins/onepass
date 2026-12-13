@@ -118,13 +118,14 @@ def main():
               file=sys.stderr)
 
     ttfi_engines = ["native", "onepass", "wasm3", "cranelift", "winch", "liftoff", "onepass-interp"]
-    T = {}
+    T, TE = {}, {}
     sq = (os.path.join(B, "sqlite.wasm"), os.path.join(B, "sqlite.native"))
+    em = (EMPTY, os.path.join(B, "aux", "empty.native"))
     for r in range(a.rounds):
-        jobs = [e for e in ttfi_engines]
+        jobs = [(e, k) for e in ttfi_engines for k in (0, 1)]
         rng.shuffle(jobs)
-        for e in jobs:
-            T.setdefault(e, []).append(wall(ttfi_cmd(e, *sq))[0] * 1e3)
+        for e, k in jobs:
+            (T if k == 0 else TE).setdefault(e, []).append(wall(ttfi_cmd(e, *(sq if k == 0 else em)))[0] * 1e3)
 
     res = {}
     base = {k: statistics.median(S[("_empty", k)]) for k in kinds}
@@ -152,8 +153,9 @@ def main():
             "node_flags": " ".join(NODE_FLAGS), "empty_baseline_ms": base,
             "load_end": os.getloadavg()}
     ttfi = {e: {"median_ms": statistics.median(v), "min_ms": min(v), "n": len(v)} for e, v in T.items()}
+    ttfi_e = {e: {"median_ms": statistics.median(v), "min_ms": min(v), "n": len(v)} for e, v in TE.items()}
     with open(a.out, "w") as f:
-        json.dump({"meta": meta, "compile": res, "ttfi_sqlite": ttfi}, f, indent=1, sort_keys=True)
+        json.dump({"meta": meta, "compile": res, "ttfi_sqlite": ttfi, "ttfi_empty": ttfi_e}, f, indent=1, sort_keys=True)
     print("wrote", a.out, file=sys.stderr)
 
 

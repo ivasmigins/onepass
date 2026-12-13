@@ -47,15 +47,15 @@ fuzz: $(BUILD)/fuzz
 traps: $(BUILD)/onepass
 	sh tests/run_traps.sh
 
-# everything that needs no downloaded third-party files except wabt
+# full test suite (spec tests need scripts/fetch_deps.sh; wabt for wat2wasm/wast2json)
 test: all test-a64 traps fuzz spec
 
 # benchmarks need scripts/fetch_deps.sh to have been run
 bench: $(BUILD)/onepass
 	sh bench/build.sh
 	bash bench/check.sh jit jit-guard wasmtime
-	/usr/bin/python3 bench/run.py
+	/usr/bin/python3 bench/run.py --reps 9
 	/usr/bin/python3 bench/compile.py
-	/usr/bin/python3 bench/run.py --engines onepass,onepass:none,onepass:reglocals,onepass:reglocals+fuse,onepass-guard --out bench/results/ablation.json
+	/usr/bin/python3 bench/run.py --reps 9 --engines onepass,onepass:none,onepass:reglocals,onepass:reglocals+fuse,onepass-guard --out bench/results/ablation.json
 
 .PHONY: traps test bench
