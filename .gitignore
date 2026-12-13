@@ -1,0 +1,11 @@
+# downloaded toolchains / third-party sources
+third_party/
+.tools/
+# build outputs
+build/
+*.o
+*.dSYM/
+# python
+.venv/
+__pycache__/
+bench/results/raw/
