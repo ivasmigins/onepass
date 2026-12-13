@@ -35,3 +35,11 @@ spec: $(BUILD)/spectest
 	sh tests/run_spec.sh
 
 .PHONY: test-a64 spec
+
+$(BUILD)/fuzz: tests/fuzz.c $(LIBOBJS)
+	$(CC) $(CFLAGS) $^ -o $@
+
+fuzz: $(BUILD)/fuzz
+	$(BUILD)/fuzz 2000 1
+
+.PHONY: fuzz
