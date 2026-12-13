@@ -45,7 +45,7 @@ typedef struct { uint32_t at; uint32_t type_idx; } ThunkFix;
 
 typedef struct JitCode {
   uint8_t *mem; size_t size, code_bytes;
-  uint32_t entry_off;
+  uint32_t entry_off, oob_off;
   uint32_t *func_off;
 } JitCode;
 
@@ -1360,6 +1360,48 @@ static void emit_marshal_thunk(Asm *a, const FuncType *t, int kind, uint32_t fid
   a64_emit(a, a64_ret());
 }
 
+/* ------------------------------------------------------------ guard pages */
+/* Registry of live code regions, read by the fault handler. Faults inside
+ * JIT code (an access into the PROT_NONE part of a memory reservation) are
+ * turned into a "out of bounds memory access" trap by rewriting the pc to
+ * the module's landing pad; the handler itself never longjmps. */
+#define MAX_CODE 4096
+static JitCode *volatile g_code[MAX_CODE];
+static pthread_mutex_t g_code_lock = PTHREAD_MUTEX_INITIALIZER;
+static int g_handler_installed;
+
+static void fault_handler(int sig, siginfo_t *si, void *ctx) {
+  ucontext_t *uc = ctx;
+  uint64_t pc = uc->uc_mcontext->__ss.__pc;
+  for (int i = 0; i < MAX_CODE; i++) {
+    JitCode *jc = g_code[i];
+    if (jc && pc >= (uint64_t)jc->mem && pc < (uint64_t)jc->mem + jc->code_bytes) {
+      uc->uc_mcontext->__ss.__pc = (uint64_t)(jc->mem + 4 * (size_t)jc->oob_off);
+      return;
+    }
+  }
+  (void)si;
+  signal(sig, SIG_DFL); /* not ours: re-raise with default action */
+}
+
+static void register_code(JitCode *jc) {
+  pthread_mutex_lock(&g_code_lock);
+  if (!g_handler_installed) {
+    struct sigaction sa; memset(&sa, 0, sizeof sa);
+    sa.sa_sigaction = fault_handler; sa.sa_flags = SA_SIGINFO;
+    sigemptyset(&sa.sa_mask);
+    sigaction(SIGSEGV, &sa, NULL); sigaction(SIGBUS, &sa, NULL);
+    g_handler_installed = 1;
+  }
+  for (int i = 0; i < MAX_CODE; i++) if (!g_code[i]) { g_code[i] = jc; break; }
+  pthread_mutex_unlock(&g_code_lock);
+}
+static void unregister_code(JitCode *jc) {
+  pthread_mutex_lock(&g_code_lock);
+  for (int i = 0; i < MAX_CODE; i++) if (g_code[i] == jc) g_code[i] = NULL;
+  pthread_mutex_unlock(&g_code_lock);
+}
+
 /* ------------------------------------------------------------ driver */
 static Memory g_nomem;
 
@@ -1373,6 +1415,13 @@ int jit_compile(Instance *inst, char *err, size_t errlen) {
   jc->func_off = calloc(m->nfuncs + 1, sizeof(uint32_t));
   jc->entry_off = 0;
   emit_entry(&a);
+  /* guard-page fault landing pad: the signal handler redirects pc here */
+  jc->oob_off = a.len;
+  a64_emit(&a, a64_movz(0, 1, TRAP_MEM_OOB, 0));
+  a64_emit(&a, a64_mov(1, 0, 19));
+  a64_emit(&a, a64_ldr64(X16, 19, offsetof(Instance, trap_fn)));
+  a64_emit(&a, a64_blr(X16));
+  a64_emit(&a, a64_brk(2));
   for (uint32_t i = 0; i < m->nimported_funcs; i++) {
     jc->func_off[i] = a.len;
     emit_marshal_thunk(&a, &m->types[m->funcs[i].type_idx], 0, i, m->has_mem);
@@ -1409,6 +1458,7 @@ int jit_compile(Instance *inst, char *err, size_t errlen) {
   sys_icache_invalidate(jc->mem, bytes);
   free(a.buf);
   inst->jit = jc;
+  register_code(jc);
   inst->func_code = calloc(m->nfuncs + 1, sizeof(void *));
   for (uint32_t i = 0; i < m->nfuncs; i++) inst->func_code[i] = jc->mem + 4 * (size_t)jc->func_off[i];
   return 0;
@@ -1447,6 +1497,7 @@ uint64_t jit_call(Instance *inst, uint32_t fidx, uint64_t *args) {
 
 void jit_free(JitCode *jc) {
   if (!jc) return;
+  unregister_code(jc);
   munmap(jc->mem, jc->size);
   free(jc->func_off);
   free(jc);

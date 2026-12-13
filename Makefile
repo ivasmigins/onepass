@@ -6,7 +6,7 @@ SRCS    := $(wildcard src/*.c)
 LIBOBJS := $(patsubst src/%.c,$(BUILD)/%.o,$(filter-out src/main.c,$(SRCS)))
 SPEC_DIR := third_party/spec-tests
 
-all: $(BUILD)/onepass $(BUILD)/spectest
+all: $(BUILD)/onepass $(BUILD)/spectest $(BUILD)/fuzz $(BUILD)/test_a64
 
 $(BUILD)/%.o: src/%.c src/*.h | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@

@@ -17,7 +17,7 @@ enum Engine { ENGINE_INTERP = 0, ENGINE_JIT = 1 };
 #define WASM_PAGE 65536ull
 /* every memory reserves 8 GiB of address space (4 GiB + 4 GiB guard), so the
  * base never moves on memory.grow and guard-page mode needs no bounds checks */
-#define MEM_RESERVE (8ull << 30)
+#define MEM_RESERVE ((8ull << 30) + (64ull << 10))
 
 typedef struct Memory {
   uint8_t *base;
