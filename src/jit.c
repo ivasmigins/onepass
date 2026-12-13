@@ -1459,7 +1459,9 @@ int jit_compile(Instance *inst, char *err, size_t errlen) {
   sys_icache_invalidate(jc->mem, bytes);
   free(a.buf);
   inst->jit = jc;
-  register_code(jc);
+  /* only guard-page code may fault on purpose; in explicit-check mode a fault
+   * is a compiler bug and must crash loudly instead of becoming a wasm trap */
+  if (jit_guard_pages) register_code(jc);
   inst->func_code = calloc(m->nfuncs + 1, sizeof(void *));
   for (uint32_t i = 0; i < m->nfuncs; i++) inst->func_code[i] = jc->mem + 4 * (size_t)jc->func_off[i];
   return 0;
