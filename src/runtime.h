@@ -70,9 +70,9 @@ typedef struct Instance {
   FuncRef *imports;         /* per imported function */
   uint32_t *sig_ids;        /* module type idx -> global canonical sig id */
   struct JitCode *jit;
-  uint64_t *globals;        /* storage for defined globals */
   Memory own_mem; Table own_table;
   void *user;               /* WASI state, etc. */
+  uint64_t gvals[];         /* defined globals live inline (JIT: one load) */
 } Instance;
 
 /* external values for linking */
@@ -123,7 +123,8 @@ int jit_compile(Instance *inst, char *err, size_t errlen);
 uint64_t jit_call(Instance *inst, uint32_t fidx, uint64_t *args);
 void jit_free(struct JitCode *jc);
 extern int jit_guard_pages; /* 1: rely on guard pages instead of explicit bounds checks */
-extern int jit_opt_level;   /* 0: no reg-cached locals/fusion, 1: full */
+extern unsigned jit_flags;  /* JF_* optimization switches (for ablations) */
+enum { JF_REGLOCALS = 1, JF_FUSE = 2, JF_IMM = 4, JF_ALL = 7 };
 size_t jit_code_size(Instance *inst);
 
 #endif

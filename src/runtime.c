@@ -203,7 +203,7 @@ static int limits_match(uint32_t amin, uint32_t amax, int ahas, const Limits *wa
 Instance *rt_instantiate(Module *m, int engine, ResolveFn resolve, void *rctx,
                          char *err, size_t errlen, int *trap_out) {
   if (trap_out) *trap_out = 0;
-  Instance *inst = calloc(1, sizeof(Instance));
+  Instance *inst = calloc(1, sizeof(Instance) + sizeof(uint64_t) * (m->nglobals + 1));
   inst->mod = m; inst->engine = engine;
   inst->trap_fn = (void *)jit_trap_entry;
   inst->grow_fn = (void *)rt_memory_grow;
@@ -214,9 +214,8 @@ Instance *rt_instantiate(Module *m, int engine, ResolveFn resolve, void *rctx,
   inst->sig_ids = malloc(sizeof(uint32_t) * (m->ntypes + 1));
   for (uint32_t i = 0; i < m->ntypes; i++) inst->sig_ids[i] = rt_sig_id(&m->types[i]);
   inst->imports = calloc(m->nimported_funcs + 1, sizeof(FuncRef));
-  inst->globals = calloc(m->nglobals + 1, sizeof(uint64_t));
   inst->global_ptrs = calloc(m->nglobals + 1, sizeof(uint64_t *));
-  for (uint32_t i = 0; i < m->nglobals; i++) inst->global_ptrs[i] = &inst->globals[i];
+  for (uint32_t i = 0; i < m->nglobals; i++) inst->global_ptrs[i] = &inst->gvals[i];
 
   /* imports */
   for (uint32_t i = 0; i < m->nimports; i++) {
@@ -271,7 +270,7 @@ Instance *rt_instantiate(Module *m, int engine, ResolveFn resolve, void *rctx,
 
   /* globals */
   for (uint32_t i = m->nimported_globals; i < m->nglobals; i++)
-    inst->globals[i] = eval_init(inst, &m->globals[i].init);
+    inst->gvals[i] = eval_init(inst, &m->globals[i].init);
 
   /* bounds-check all segments first (Wasm 1.0: no partial initialization) */
   for (uint32_t i = 0; i < m->nelems; i++) {
@@ -317,7 +316,7 @@ void rt_free(Instance *inst) {
   if (inst->own_mem.base) rt_memory_free(inst->mem);
   if (inst->own_table.entries) { free(inst->table->entries); free(inst->table); }
   if (inst->jit) jit_free(inst->jit);
-  free(inst->sig_ids); free(inst->imports); free(inst->globals); free(inst->global_ptrs);
+  free(inst->sig_ids); free(inst->imports); free(inst->global_ptrs);
   free(inst->func_code);
   free(inst);
 }

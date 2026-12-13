@@ -24,3 +24,14 @@ clean:
 	rm -rf $(BUILD)
 
 .PHONY: all clean
+
+$(BUILD)/test_a64: tests/test_a64.c src/a64.h | $(BUILD)
+	$(CC) $(CFLAGS) $< -o $@
+
+test-a64: $(BUILD)/test_a64
+	sh tests/test_a64.sh
+
+spec: $(BUILD)/spectest
+	sh tests/run_spec.sh
+
+.PHONY: test-a64 spec
