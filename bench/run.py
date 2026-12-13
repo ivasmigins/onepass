@@ -38,6 +38,8 @@ def command(engine, name, wasm, native, args):
         return [OP, "run", "--jit", wasm] + args
     if engine == "onepass-guard":
         return [OP, "run", "--jit", "--guard", wasm] + args
+    if engine.startswith("onepass:"):  # ablation: onepass:<opt flags>, e.g. onepass:none, onepass:fuse+imm
+        return [OP, "run", "--jit", "--opt=" + engine.split(":", 1)[1], wasm] + args
     if engine == "onepass-interp":
         return [OP, "run", "--interp", wasm] + args
     if engine == "wasm3":

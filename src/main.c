@@ -28,7 +28,7 @@ static uint8_t *read_file(const char *path, size_t *len) {
 static void usage(void) {
   fprintf(stderr,
     "usage: onepass run [--interp|--jit] [--guard] [--opt=reglocals,fuse,imm|none] [--time] file.wasm [args...]\n"
-    "       onepass compile [--repeat N] [--opt=...] [--guard] file.wasm\n"
+    "       onepass compile [--repeat N] [--opt=...] [--guard] [--dump code.bin] file.wasm\n"
     "       onepass validate file.wasm\n");
   exit(2);
 }
@@ -89,9 +89,11 @@ static void cmd_run(void *p) {
 static void cmd_compile(void *p) {
   Args *a = p;
   int repeat = 1, i = 0;
+  const char *dump = NULL;
   for (; i < a->argc && a->argv[i][0] == '-'; i++) {
     const char *s = a->argv[i];
     if (!strcmp(s, "--repeat") && i + 1 < a->argc) repeat = atoi(a->argv[++i]);
+    else if (!strcmp(s, "--dump") && i + 1 < a->argc) dump = a->argv[++i];
     else if (!strncmp(s, "--opt=", 6)) jit_flags = parse_opt(s + 6);
     else if (!strcmp(s, "--guard")) jit_guard_pages = 1;
     else usage();
@@ -117,6 +119,14 @@ static void cmd_compile(void *p) {
     m->start = start;
     dv[r] = t1 - t0; cv[r] = t3 - t2;
     code = jit_code_size(inst); fcode = jit_func_code_size(inst); code_section = m->code_bytes;
+    if (dump && r == 0) { /* raw code buffer + "name offset" lines for scripts/disasm.sh */
+      FILE *f = fopen(dump, "wb");
+      if (f) { fwrite(jit_code_base(inst), 1, code, f); fclose(f); }
+      for (uint32_t e = 0; e < m->nexports; e++)
+        if (m->exports[e].kind == EXT_FUNC)
+          fprintf(stderr, "%.*s %zu\n", (int)m->exports[e].name_len, m->exports[e].name,
+                  (size_t)((const uint8_t *)inst->func_code[m->exports[e].idx] - jit_code_base(inst)));
+    }
     rt_free(inst); wasm_free(m);
   }
   /* report medians */

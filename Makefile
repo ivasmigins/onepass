@@ -56,6 +56,6 @@ bench: $(BUILD)/onepass
 	bash bench/check.sh jit jit-guard wasmtime
 	/usr/bin/python3 bench/run.py
 	/usr/bin/python3 bench/compile.py
-	/usr/bin/python3 bench/ablation.py
+	/usr/bin/python3 bench/run.py --engines onepass,onepass:none,onepass:reglocals,onepass:reglocals+fuse,onepass-guard --out bench/results/ablation.json
 
 .PHONY: traps test bench

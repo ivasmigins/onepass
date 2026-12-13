@@ -1470,6 +1470,11 @@ size_t jit_code_size(Instance *inst) {
   return jc ? jc->code_bytes : 0;
 }
 
+const uint8_t *jit_code_base(Instance *inst) {
+  JitCode *jc = inst->jit;
+  return jc ? jc->mem : NULL;
+}
+
 size_t jit_func_code_size(Instance *inst) {
   JitCode *jc = inst->jit;
   return jc ? jc->func_bytes : 0;
