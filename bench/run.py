@@ -8,6 +8,10 @@ record wall time (perf_counter around fork/exec/wait) and child CPU time
 empty WASI program and reported separately; the summary gives both the raw
 median and the startup-subtracted median.
 
+The M5 Pro has two kinds of fast cores (6 "Super" + 12 "Performance") and macOS
+cannot pin a process, so samples are bimodal; the minimum over rounds is the
+best-core time, and is what the README reports next to the median.
+
 Usage: /usr/bin/python3 bench/run.py [--reps N] [--engines a,b] [--workloads a,b]
 """
 import argparse, json, os, platform, random, statistics, subprocess, sys, time
@@ -34,6 +38,8 @@ def cwasm(name, wasm, compiler):
 def command(engine, name, wasm, native, args):
     if engine == "native":
         return [native] + args
+    if engine == "native-novec":
+        return [os.path.join(os.path.dirname(native), "novec", os.path.basename(native))] + args
     if engine == "onepass":
         return [OP, "run", "--jit", wasm] + args
     if engine == "onepass-guard":
@@ -81,7 +87,7 @@ def versions():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=5)
-    ap.add_argument("--engines", default="native,onepass,onepass-guard,cranelift,winch,liftoff,wasm3,onepass-interp")
+    ap.add_argument("--engines", default="native,native-novec,onepass,onepass-guard,cranelift,winch,liftoff,wasm3,onepass-interp")
     ap.add_argument("--workloads", default="")
     ap.add_argument("--out", default=os.path.join(ROOT, "bench", "results", "runtime.json"))
     ap.add_argument("--seed", type=int, default=1)
@@ -137,6 +143,8 @@ def main():
             "cpu_median_s": statistics.median(cpus), "cpu_min_s": min(cpus),
             "wall_net_median_s": statistics.median(walls) - startup[e],
             "cpu_net_median_s": statistics.median(cpus) - startup_cpu[e],
+            "cpu_net_min_s": min(cpus) - startup_cpu[e],
+            "wall_net_min_s": min(walls) - startup[e],
         }
     out = {"meta": {**versions(), "reps": reps, "date": time.strftime("%Y-%m-%d %H:%M"),
                     "load_start": load0, "load_end": os.getloadavg(), "raw": os.path.relpath(raw_path, ROOT),

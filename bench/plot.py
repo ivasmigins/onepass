@@ -24,7 +24,7 @@ LABEL = {"native": "native clang -O2", "onepass": "onepass (this)", "onepass-gua
          "wasm3": "wasm3 (interp)", "onepass-interp": "onepass interp",
          "onepass:none": "no optimizations", "onepass:reglocals": "+ locals in registers",
          "onepass:reglocals+fuse": "+ cmp/branch fusion", "liftoff-1t": "V8 Liftoff (1 thread)",
-         "cranelift-1t": "Cranelift (1 thread)", "winch-1t": "Winch (1 thread)", "onepass-proc": "onepass (process delta)"}
+         "cranelift-1t": "Cranelift (1 thread)", "winch-1t": "Winch (1 thread)", "onepass-proc": "onepass (process delta)", "native-novec": "native -O2, no autovectorization"}
 
 
 def geomean(xs):
@@ -57,7 +57,10 @@ def hbar(ax, labels, values, highlight, fmt, xlabel, log=False, points=None):
     style(ax)
 
 
-def rel_table(rt, engines, metric="cpu_net_median_s"):
+METRIC = "cpu_net_min_s"   # best-of-N CPU time (see bench/run.py on the two core types)
+
+
+def rel_table(rt, engines, metric=METRIC):
     res = rt["results"]
     names = sorted(res)
     rows = {}
@@ -71,7 +74,7 @@ def main():
     out = []
     rt = json.load(open(os.path.join(RES, "runtime.json")))
     m = rt["meta"]
-    engines = [e for e in ["onepass", "onepass-guard", "cranelift", "winch", "liftoff", "wasm3", "onepass-interp"]
+    engines = [e for e in ["native-novec", "onepass", "onepass-guard", "cranelift", "winch", "liftoff", "wasm3", "onepass-interp"]
                if all(e in rt["results"][n] for n in rt["results"])]
     names, rows = rel_table(rt, engines)
     gm = {e: geomean([rows[n][e] for n in names]) for e in engines}
@@ -80,20 +83,20 @@ def main():
     order = sorted(engines, key=lambda e: gm[e])
     fig, ax = plt.subplots(figsize=(7.2, 0.45 * len(order) + 1.3), dpi=160)
     hbar(ax, [LABEL[e] for e in order], [gm[e] for e in order], [e.startswith("onepass") and e != "onepass-interp" for e in order],
-         lambda v: f"{v:.2f}x", "CPU time relative to native clang -O2 (geomean; dots = individual workloads; log scale)",
+         lambda v: f"{v:.2f}x", "CPU time relative to native clang -O2, best of N runs (geomean; dots = workloads; log)",
          log=True, points=[[rows[n][e] for n in names] for e in order])
     ax.axvline(1, color=TEXT2, linewidth=0.8)
     ax.set_title(f"Run time across {len(names)} workloads, {m['cpu']}", loc="left", fontsize=11, color=TEXT)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "runtime.png"))
 
-    out.append("### Run time (CPU seconds, startup-subtracted median; x = relative to native)\n")
+    out.append("### Run time (CPU seconds, best of N, startup-subtracted; x = relative to native)\n")
     hdr = ["workload", "native s"] + [LABEL[e] for e in engines]
     out.append("| " + " | ".join(hdr) + " |")
     out.append("|" + "---|" * len(hdr))
     for n in names:
         r = rt["results"][n]
-        out.append("| " + " | ".join([n, f"{r['native']['cpu_net_median_s']:.2f}"] +
+        out.append("| " + " | ".join([n, f"{r['native'][METRIC]:.2f}"] +
                                     [f"{rows[n][e]:.2f}x" for e in engines]) + " |")
     out.append("| **geomean** | | " + " | ".join(f"**{gm[e]:.2f}x**" for e in engines) + " |")
     out.append(f"\nreps: {m['reps']}; startup medians (s): " +
@@ -101,12 +104,15 @@ def main():
     out.append(f"load avg at start/end: {m['load_start'][0]:.1f} / {m['load_end'][0]:.1f}\n")
 
     # wall-clock geomeans too (for the record)
-    _, wrows = rel_table(rt, engines, "wall_net_median_s")
-    out.append("Wall-clock geomean vs native: " + ", ".join(
+    _, mrows = rel_table(rt, engines, "cpu_net_median_s")
+    out.append("Median-based CPU geomean vs native: " + ", ".join(
+        f"{LABEL[e]} {geomean([mrows[n][e] for n in names]):.2f}x" for e in engines) + "\n")
+    _, wrows = rel_table(rt, engines, "wall_net_min_s")
+    out.append("Wall-clock (best of N) geomean vs native: " + ", ".join(
         f"{LABEL[e]} {geomean([wrows[n][e] for n in names]):.2f}x" for e in engines) + "\n")
     if "coremark" in rt["results"]:
         out.append("CoreMark (20000 iterations) CPU s: " + ", ".join(
-            f"{LABEL.get(e, e)} {v['cpu_net_median_s']:.3f}" for e, v in sorted(rt["results"]["coremark"].items())) + "\n")
+            f"{LABEL.get(e, e)} {v[METRIC]:.3f}" for e, v in sorted(rt["results"]["coremark"].items())) + "\n")
 
     # ---- compile + TTFI
     cpath = os.path.join(RES, "compile.json")
@@ -117,34 +123,36 @@ def main():
         mods = sorted(cm)
         tot_bytes = sum(cm[n]["wasm_bytes"] for n in mods)
         # aggregate throughput: total bytes / total time over all modules
-        agg = {k: tot_bytes / 1e6 / (sum(cm[n]["compile_ms"][k] for n in mods) / 1e3) for k in kinds}
+        agg = {k: tot_bytes / 1e6 / (sum(cm[n]["compile_ms_min"][k] for n in mods) / 1e3) for k in kinds}
+        for n in mods:
+            cm[n]["mbps_min"] = {k: cm[n]["wasm_bytes"] / 1e6 / (cm[n]["compile_ms_min"][k] / 1e3) for k in kinds}
         sq = cm.get("sqlite.wasm") or cm.get("sqlite")
         fig, axs = plt.subplots(1, 2, figsize=(11, 3.8), dpi=160, gridspec_kw={"width_ratios": [1.15, 1]})
         ks = [k for k in kinds if k != "onepass-proc"]
-        ks = sorted(ks, key=lambda k: -sq["mb_per_s"][k])
-        hbar(axs[0], [LABEL[k] for k in ks], [sq["mb_per_s"][k] for k in ks], [k == "onepass" for k in ks],
+        ks = sorted(ks, key=lambda k: -sq["mbps_min"][k])
+        hbar(axs[0], [LABEL[k] for k in ks], [sq["mbps_min"][k] for k in ks], [k == "onepass" for k in ks],
              lambda v: f"{v:.0f} MB/s" if v >= 10 else f"{v:.1f} MB/s", "compile throughput, MB of .wasm per second (log scale)", log=True)
         axs[0].set_title(f"Compiling sqlite.wasm ({sq['wasm_bytes'] / 1e6:.2f} MB)", loc="left", fontsize=11)
         t = c["ttfi_sqlite"]
         te = sorted([e for e in ["onepass", "wasm3", "winch", "cranelift", "liftoff", "native"] if e in t],
-                    key=lambda e: t[e]["median_ms"])
-        hbar(axs[1], [LABEL[e] for e in te], [t[e]["median_ms"] for e in te], [e == "onepass" for e in te],
-             lambda v: f"{v:.0f} ms", "process launch to exit, empty main (ms, log scale)", log=True)
+                    key=lambda e: t[e]["min_ms"])
+        hbar(axs[1], [LABEL[e] for e in te], [t[e]["min_ms"] for e in te], [e == "onepass" for e in te],
+             lambda v: f"{v:.0f} ms" if v >= 10 else f"{v:.1f} ms", "process launch to exit, empty main (ms, log scale)", log=True)
         axs[1].set_title("Time to first instruction: sqlite.wasm", loc="left", fontsize=11)
         fig.tight_layout()
         fig.savefig(os.path.join(FIG, "compile_ttfi.png"))
 
-        out.append("### Compile time (ms, median) and throughput\n")
+        out.append("### Compile time (ms, best of N) and throughput\n")
         hdr = ["module", "KB"] + [LABEL[k] for k in kinds]
         out.append("| " + " | ".join(hdr) + " |")
         out.append("|" + "---|" * len(hdr))
         for n in mods:
             out.append("| " + " | ".join([n, f"{cm[n]['wasm_bytes'] / 1e3:.0f}"] +
-                                        [f"{cm[n]['compile_ms'][k]:.2f}" for k in kinds]) + " |")
+                                        [f"{cm[n]['compile_ms_min'][k]:.2f}" for k in kinds]) + " |")
         out.append("| **aggregate MB/s** | " + f"{tot_bytes / 1e3:.0f} | " + " | ".join(f"**{agg[k]:.1f}**" for k in kinds) + " |")
         out.append("\nempty-module process baselines (ms): " + ", ".join(f"{k} {v:.1f}" for k, v in c["meta"]["empty_baseline_ms"].items()))
-        out.append("\n### TTFI sqlite.wasm (ms, median of %d)\n" % c["meta"]["rounds"])
-        out.append(" | ".join(f"{LABEL[e]} {t[e]['median_ms']:.1f}" for e in sorted(t, key=lambda e: t[e]['median_ms'])) + "\n")
+        out.append("\n### TTFI sqlite.wasm (ms, best / median of %d)\n" % c["meta"]["rounds"])
+        out.append(" | ".join(f"{LABEL[e]} {t[e]['min_ms']:.1f} / {t[e]['median_ms']:.1f}" for e in sorted(t, key=lambda e: t[e]['min_ms'])) + "\n")
         out.append("### Generated code size (bytes of machine code for defined functions)\n")
         out.append("| module | wasm code section | onepass | Cranelift | Winch | onepass / Cranelift | Winch / Cranelift |")
         out.append("|---|---|---|---|---|---|---|")
@@ -162,15 +170,15 @@ def main():
         ab = json.load(open(apath))
         chain = ["onepass:none", "onepass:reglocals", "onepass:reglocals+fuse", "onepass", "onepass-guard"]
         an = sorted(ab["results"])
-        base = {n: ab["results"][n]["onepass:none"]["cpu_net_median_s"] for n in an}
-        g = {e: geomean([ab["results"][n][e]["cpu_net_median_s"] / base[n] for n in an]) for e in chain}
+        base = {n: ab["results"][n]["onepass:none"][METRIC] for n in an}
+        g = {e: geomean([ab["results"][n][e][METRIC] / base[n] for n in an]) for e in chain}
         out.append("### Ablation (CPU time relative to no optimizations, geomean over workloads)\n")
         out.append(" | ".join(f"{LABEL.get(e, e)}: {g[e]:.3f}" for e in chain) + "\n")
         lab = {"onepass": "+ immediates (= default)", "onepass-guard": "default + guard pages"}
         out.append("| workload | " + " | ".join(lab.get(e, LABEL[e]) for e in chain) + " |")
         out.append("|" + "---|" * (len(chain) + 1))
         for n in an:
-            out.append(f"| {n} | " + " | ".join(f"{ab['results'][n][e]['cpu_net_median_s']:.3f}" for e in chain) + " |")
+            out.append(f"| {n} | " + " | ".join(f"{ab['results'][n][e][METRIC]:.3f}" for e in chain) + " |")
         out.append("")
     open(os.path.join(RES, "tables.md"), "w").write("\n".join(out) + "\n")
     print("\n".join(out))
