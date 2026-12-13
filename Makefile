@@ -43,3 +43,19 @@ fuzz: $(BUILD)/fuzz
 	$(BUILD)/fuzz 2000 1
 
 .PHONY: fuzz
+
+traps: $(BUILD)/onepass
+	sh tests/run_traps.sh
+
+# everything that needs no downloaded third-party files except wabt
+test: all test-a64 traps fuzz spec
+
+# benchmarks need scripts/fetch_deps.sh to have been run
+bench: $(BUILD)/onepass
+	sh bench/build.sh
+	bash bench/check.sh jit jit-guard wasmtime
+	/usr/bin/python3 bench/run.py
+	/usr/bin/python3 bench/compile.py
+	/usr/bin/python3 bench/ablation.py
+
+.PHONY: traps test bench

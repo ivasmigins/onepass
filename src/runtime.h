@@ -126,5 +126,6 @@ extern int jit_guard_pages; /* 1: rely on guard pages instead of explicit bounds
 extern unsigned jit_flags;  /* JF_* optimization switches (for ablations) */
 enum { JF_REGLOCALS = 1, JF_FUSE = 2, JF_IMM = 4, JF_ALL = 7 };
 size_t jit_code_size(Instance *inst);
+size_t jit_func_code_size(Instance *inst); /* defined-function bodies only (no thunks/padding) */
 
 #endif

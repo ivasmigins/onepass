@@ -100,7 +100,7 @@ static void cmd_compile(void *p) {
   size_t len; uint8_t *bytes = read_file(a->argv[i], &len);
   if (!bytes) { fprintf(stderr, "onepass: cannot read %s\n", a->argv[i]); a->rc = 1; return; }
   double *dv = malloc(sizeof(double) * (size_t)repeat), *cv = malloc(sizeof(double) * (size_t)repeat);
-  size_t code = 0, code_section = 0;
+  size_t code = 0, fcode = 0, code_section = 0;
   for (int r = 0; r < repeat; r++) {
     char err[256]; int kind;
     DecodeOpts o = {.relaxed = 1};
@@ -116,7 +116,7 @@ static void cmd_compile(void *p) {
     if (!inst) { fprintf(stderr, "onepass: %s\n", err); a->rc = 1; return; }
     m->start = start;
     dv[r] = t1 - t0; cv[r] = t3 - t2;
-    code = jit_code_size(inst); code_section = m->code_bytes;
+    code = jit_code_size(inst); fcode = jit_func_code_size(inst); code_section = m->code_bytes;
     rt_free(inst); wasm_free(m);
   }
   /* report medians */
@@ -126,8 +126,8 @@ static void cmd_compile(void *p) {
   }
   double d = dv[repeat / 2], c = cv[repeat / 2];
   printf("{\"wasm_bytes\":%zu,\"code_section_bytes\":%zu,\"decode_validate_ms\":%.4f,\"compile_instantiate_ms\":%.4f,"
-         "\"total_ms\":%.4f,\"mb_per_s\":%.2f,\"code_bytes\":%zu,\"repeat\":%d}\n",
-         len, code_section, d, c, d + c, len / 1e6 / ((d + c) / 1e3), code, repeat);
+         "\"total_ms\":%.4f,\"mb_per_s\":%.2f,\"code_bytes\":%zu,\"func_code_bytes\":%zu,\"repeat\":%d}\n",
+         len, code_section, d, c, d + c, len / 1e6 / ((d + c) / 1e3), code, fcode, repeat);
 }
 
 static void cmd_validate(void *p) {

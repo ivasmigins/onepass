@@ -44,7 +44,7 @@ typedef struct { uint32_t at, callee; } CallFix;
 typedef struct { uint32_t at; uint32_t type_idx; } ThunkFix;
 
 typedef struct JitCode {
-  uint8_t *mem; size_t size, code_bytes;
+  uint8_t *mem; size_t size, code_bytes, func_bytes;
   uint32_t entry_off, oob_off;
   uint32_t *func_off;
 } JitCode;
@@ -1430,6 +1430,7 @@ int jit_compile(Instance *inst, char *err, size_t errlen) {
     while (a.len & 3) a64_emit(&a, 0xD503201Fu); /* nop-align functions to 16 bytes */
     jc->func_off[i] = a.len;
     compile_func(&c, i);
+    jc->func_bytes += 4 * (size_t)(a.len - jc->func_off[i]);
   }
   /* cross-instance thunks for call_indirect, one per type used */
   uint32_t *xthunk = malloc(sizeof(uint32_t) * (m->ntypes + 1));
@@ -1467,6 +1468,11 @@ int jit_compile(Instance *inst, char *err, size_t errlen) {
 size_t jit_code_size(Instance *inst) {
   JitCode *jc = inst->jit;
   return jc ? jc->code_bytes : 0;
+}
+
+size_t jit_func_code_size(Instance *inst) {
+  JitCode *jc = inst->jit;
+  return jc ? jc->func_bytes : 0;
 }
 
 uint64_t jit_call(Instance *inst, uint32_t fidx, uint64_t *args) {

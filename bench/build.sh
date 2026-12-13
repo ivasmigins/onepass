@@ -50,3 +50,8 @@ if [ -f "$SQ/sqlite3.c" ]; then
   [ -f "$OUT/sqlite.native" ] && [ "$OUT/sqlite.native" -nt "$ROOT/bench/src/sqlite_bench.c" ] || \
     $NCC $SQF "$SQ/sqlite3.c" "$ROOT/bench/src/sqlite_bench.c" -o "$OUT/sqlite.native"
 fi
+
+# Startup baseline (kept out of $OUT so check.sh/run.py don't treat it as a workload)
+mkdir -p "$OUT/aux"
+$WCC "$ROOT/bench/src/empty.c" -o "$OUT/aux/empty.wasm"
+$NCC "$ROOT/bench/src/empty.c" -o "$OUT/aux/empty.native"
