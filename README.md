@@ -161,7 +161,7 @@ CoreMark 1.0 (20,000 iterations, iterations/s derived from that CPU time): nativ
 
 Observations:
 
-- With guard pages onepass is faster than both Liftoff and Winch on all 14 workloads (on `spectral` by only 1% over
+- With guard pages onepass is faster than both Liftoff and Winch on all 14 workloads (on `spectral` by under 1% over
   Winch). Liftoff and Winch also rely on guard regions, so this is the like-for-like column. With explicit checks
   it still wins 11 of 14, loses `gemm` and `jacobi-2d` to Liftoff, and ties Winch on `spectral`.
   Explicit bounds checks cost 19% on the geomean; nested-loop array code (`floyd-warshall` 2.23x vs 1.29x,
@@ -191,7 +191,7 @@ Compiling `sqlite.wasm` (SQLite 3.55.0 + a small driver, 1,117,663 bytes, 1,051,
 | wasmtime Cranelift `-C parallel-compilation=n` | 1 | 466.7 / 469.7 | 2.4 |
 
 Of onepass's ~9 ms, roughly 3.4 ms is decoding + validation and 5.9 ms is code generation and instantiation
-(one `--repeat 21` run). On the 13 small modules (16-42 KB) onepass takes 0.14-0.29 ms in-process and V8 Liftoff
+(one `--repeat 21` run). On the 13 small modules (19-42 KB) onepass takes 0.14-0.29 ms in-process and V8 Liftoff
 0.35-0.37 ms (parallel) / 0.59-1.00 ms (single-threaded); wasmtime's process-level numbers for modules that small are
 below the noise of process startup and are not reported. Full per-module data: `bench/results/compile.json`.
 
@@ -234,7 +234,7 @@ numbers: `bench/results/tables.md`.
 ### Methodology
 
 - **Isolation of compile time.** onepass: in-process monotonic clock around decode+validate and
-  compile+instantiate, median of 21 (or 11) repeats per process. V8 Liftoff: in-process `performance.now()` around
+  compile+instantiate, median of 11 repeats per process, best of 7 processes. V8 Liftoff: in-process `performance.now()` around
   `new WebAssembly.Module(bytes)` with lazy compilation and tier-up disabled, one fresh node process per sample.
   wasmtime: no in-process hook is available from the CLI, so the time is the wall time of `wasmtime compile -C
   compiler=X -C cache=n` minus the same command on an empty module (median), which subtracts process start and
