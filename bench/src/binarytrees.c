@@ -10,7 +10,7 @@ static Node *make(int d) {
 static int check(Node *n) { return 1 + (n->l ? check(n->l) + check(n->r) : 0); }
 static void del(Node *n) { if (n->l) { del(n->l); del(n->r); } free(n); }
 int main(void) {
-  int maxd = 16, mind = 4;
+  int maxd = 17, mind = 4;
   Node *stretch = make(maxd + 1); printf("stretch tree of depth %d\t check: %d\n", maxd + 1, check(stretch)); del(stretch);
   Node *longlived = make(maxd);
   for (int d = mind; d <= maxd; d += 2) {

@@ -22,15 +22,31 @@ CMF="-I$CM -I$CM/posix -DPERFORMANCE_RUN=1 -DITERATIONS=30000 -DUSE_CLOCK=0"
 $WCC $CMF -DFLAGS_STR='"-O2 wasi-sdk"' $CMSRC -o "$OUT/coremark.wasm"
 $NCC $CMF -DFLAGS_STR='"-O2 native"' $CMSRC -o "$OUT/coremark.native"
 
-# PolyBench/C 4.2.1 kernels (LARGE dataset unless noted), arrays dumped for checking
+# PolyBench/C 4.2.1 kernels (sizes chosen for ~0.3-1 s native runtime)
+# timing builds print nothing; check/ builds dump all arrays for the differential check
+mkdir -p "$OUT/check"
 pb() { name=$1; dir=$2; ds=$3
-  F="-I$PB/utilities -I$PB/$dir -D$ds -DPOLYBENCH_DUMP_ARRAYS"
-  $WCC $F -D_WASI_EMULATED_PROCESS_CLOCKS "$PB/utilities/polybench.c" "$PB/$dir/$name.c" -lm -lwasi-emulated-process-clocks -o "$OUT/pb-$name.wasm"
-  $NCC $F "$PB/utilities/polybench.c" "$PB/$dir/$name.c" -lm -o "$OUT/pb-$name.native"
+  F="-I$PB/utilities -I$PB/$dir $ds"
+  W="-D_WASI_EMULATED_PROCESS_CLOCKS $PB/utilities/polybench.c $PB/$dir/$name.c -lm -lwasi-emulated-process-clocks"
+  N="$PB/utilities/polybench.c $PB/$dir/$name.c -lm"
+  $WCC $F $W -o "$OUT/pb-$name.wasm"
+  $NCC $F $N -o "$OUT/pb-$name.native"
+  $WCC $F -DPOLYBENCH_DUMP_ARRAYS $W -o "$OUT/check/pb-$name.wasm"
+  $NCC $F -DPOLYBENCH_DUMP_ARRAYS $N -o "$OUT/check/pb-$name.native"
 }
-pb gemm linear-algebra/blas/gemm MEDIUM_DATASET
-pb jacobi-2d stencils/jacobi-2d LARGE_DATASET
-pb lu linear-algebra/solvers/lu MEDIUM_DATASET
-pb floyd-warshall medley/floyd-warshall MEDIUM_DATASET
-pb seidel-2d stencils/seidel-2d MEDIUM_DATASET
+pb gemm linear-algebra/blas/gemm "-DLARGE_DATASET"
+pb jacobi-2d stencils/jacobi-2d "-DN=1000 -DTSTEPS=300"
+pb lu linear-algebra/solvers/lu "-DN=1000"
+pb floyd-warshall medley/floyd-warshall "-DN=1000"
+pb seidel-2d stencils/seidel-2d "-DN=1000 -DTSTEPS=100"
 ls -la "$OUT"/*.wasm | awk '{print $5, $9}'
+
+# SQLite 3.55 amalgamation: a large real-world module (compile throughput, TTFI, run time)
+SQ=$ROOT/third_party/sqlite
+if [ -f "$SQ/sqlite3.c" ]; then
+  SQF="-I$SQ -DSQLITE_TEMP_STORE=3 -DSQLITE_OMIT_WAL -DSQLITE_MAX_MMAP_SIZE=0 -DSQLITE_OMIT_SHARED_CACHE -DSQLITE_DEFAULT_MEMSTATUS=0 -DSQLITE_OMIT_DEPRECATED"
+  [ -f "$OUT/sqlite.wasm" ] && [ "$OUT/sqlite.wasm" -nt "$SQ/sqlite3.c" ] && [ "$OUT/sqlite.wasm" -nt "$ROOT/bench/src/sqlite_bench.c" ] || \
+    $WCC $SQF -D_WASI_EMULATED_GETPID "$SQ/sqlite3.c" "$ROOT/bench/src/sqlite_bench.c" -lwasi-emulated-getpid -o "$OUT/sqlite.wasm"
+  [ -f "$OUT/sqlite.native" ] && [ "$OUT/sqlite.native" -nt "$ROOT/bench/src/sqlite_bench.c" ] || \
+    $NCC $SQF "$SQ/sqlite3.c" "$ROOT/bench/src/sqlite_bench.c" -o "$OUT/sqlite.native"
+fi

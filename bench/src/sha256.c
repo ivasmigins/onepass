@@ -34,7 +34,7 @@ int main(void) {
   uint8_t *buf = malloc(n);
   for (size_t i = 0; i < n; i++) buf[i] = (uint8_t)(i * 2654435761u >> 13);
   uint32_t h[8] = {0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
-  for (int r = 0; r < 8; r++) {
+  for (int r = 0; r < 32; r++) {
     for (size_t i = 0; i + 64 <= n; i += 64) block(h, buf + i);
     buf[r] ^= (uint8_t)h[0];
   }

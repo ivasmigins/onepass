@@ -1,8 +1,8 @@
-/* mandelbrot set, 1600x1600, 50 iterations, bit-packed checksum */
+/* mandelbrot set, 4000x4000, 50 iterations, bit-packed checksum */
 #include <stdio.h>
 #include <stdint.h>
 int main(void) {
-  int w = 1600, h = 1600;
+  int w = 4000, h = 4000;
   uint32_t sum = 0;
   for (int y = 0; y < h; y++) {
     uint8_t bits = 0; int bit = 0;

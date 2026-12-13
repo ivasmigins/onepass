@@ -37,7 +37,7 @@ int main(void) {
   for (int i = 0; i < 5; i++) { px += b[i].vx * b[i].m; py += b[i].vy * b[i].m; pz += b[i].vz * b[i].m; }
   b[0].vx = -px / SOLAR_MASS; b[0].vy = -py / SOLAR_MASS; b[0].vz = -pz / SOLAR_MASS;
   printf("%.9f\n", energy());
-  for (int i = 0; i < 5000000; i++) advance(0.01);
+  for (int i = 0; i < 15000000; i++) advance(0.01);
   printf("%.9f\n", energy());
   return 0;
 }

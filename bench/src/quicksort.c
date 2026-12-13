@@ -1,4 +1,4 @@
-/* quicksort of 3M pseudo-random 32-bit ints (branchy integer code) */
+/* quicksort of 6M pseudo-random 32-bit ints (branchy integer code) */
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -15,7 +15,7 @@ static void qs(uint32_t *a, int lo, int hi) {
   }
 }
 int main(void) {
-  int n = 3000000;
+  int n = 6000000;
   uint32_t *a = malloc(n * sizeof(uint32_t)), x = 12345;
   for (int i = 0; i < n; i++) { x ^= x << 13; x ^= x >> 17; x ^= x << 5; a[i] = x; }
   qs(a, 0, n - 1);

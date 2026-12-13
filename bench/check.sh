@@ -7,10 +7,12 @@ B=$ROOT/build/bench
 . "$ROOT/bench/args.sh"
 filt() { grep -v -E "Total ticks|Total time|Iterations/Sec|CoreMark 1.0|Compiler (version|flags)|Memory location|data on heap|put data memory" ; }
 fail=0
-for w in "$B"/*.wasm; do
-  n=$(basename "$w" .wasm)
+for w0 in "$B"/*.wasm; do
+  n=$(basename "$w0" .wasm)
   a=$(bench_args "$n")
-  exp=$("$B/$n.native" $a 2>&1 | filt | md5)
+  w=$w0; nat="$B/$n.native"
+  if [ -f "$B/check/$n.wasm" ]; then w="$B/check/$n.wasm"; nat="$B/check/$n.native"; fi
+  exp=$("$nat" $a 2>&1 | filt | md5)
   for e in "$@"; do
     case $e in
       jit)       got=$("$ROOT/build/onepass" run --jit "$w" $a 2>&1 | filt | md5);;

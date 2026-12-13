@@ -1,4 +1,4 @@
-/* spectral-norm, n = 1000 */
+/* spectral-norm, n = 3000 */
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
@@ -11,7 +11,7 @@ static void mulAtv(int n, const double *v, double *atv) {
 }
 static void mulAtAv(int n, const double *v, double *out, double *tmp) { mulAv(n, v, tmp); mulAtv(n, tmp, out); }
 int main(void) {
-  int n = 1000;
+  int n = 3000;
   double *u = malloc(n * sizeof(double)), *v = malloc(n * sizeof(double)), *tmp = malloc(n * sizeof(double));
   for (int i = 0; i < n; i++) u[i] = 1;
   for (int i = 0; i < 10; i++) { mulAtAv(n, u, v, tmp); mulAtAv(n, v, u, tmp); }
